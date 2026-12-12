@@ -1,124 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Jovem Interativo — grupo interdenominacional, associação sociocultural e portal de comunicação de Lagarto, Sergipe.">
-  <title>Jovem Interativo | Fique por dentro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--pink:#d80b78;--green:#078f45;--blue:#079bd5;--ink:#17191d;--muted:#68717e;--line:#e8ebef;--soft:#f7f8fa;--dark:#111827;--radius:22px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6;background:#fff}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .colorbar{height:6px;background:linear-gradient(90deg,var(--pink) 0 33.33%,var(--green) 33.33% 66.66%,var(--blue) 66.66%)}
-    header{background:#fff;border-bottom:1px solid var(--line)}.head{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:block;width:285px;max-width:58vw}.brand img{width:100%;height:auto;object-fit:contain}.head-link{font-weight:800;font-size:.9rem;border:1px solid var(--line);padding:10px 17px;border-radius:999px}.head-link:hover{border-color:var(--pink);color:var(--pink)}
-    h1,h2,h3{font-family:Manrope,'DM Sans',sans-serif}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:'';width:22px;height:3px;border-radius:4px;background:currentColor}
-    .social{padding:64px 0 72px;background:radial-gradient(circle at 90% 5%,rgba(7,155,213,.08),transparent 27%),radial-gradient(circle at 4% 90%,rgba(216,11,120,.06),transparent 25%),#fbfcfd}.section-intro{text-align:center;max-width:730px;margin:0 auto 34px}.section-intro .eyebrow{justify-content:center}.section-intro h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.08;letter-spacing:-.055em;margin:12px 0}.section-intro p{color:var(--muted);margin:0;font-size:1.03rem}
-    .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.social-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 12px 35px rgba(17,24,39,.055);display:flex;flex-direction:column;min-width:0}.card-top{padding:22px 23px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px}.platform{display:flex;align-items:center;gap:12px;min-width:0}.platform-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;color:#fff;font-size:1.45rem;font-weight:800}.instagram .platform-icon{background:linear-gradient(145deg,#8134af,#dd2a7b,#feda75)}.youtube .platform-icon{background:#e62117}.platform h2{font-size:1.18rem;margin:0;line-height:1.2}.platform small{color:var(--muted);font-weight:600}.follow{font-size:.82rem;font-weight:800;color:var(--pink);white-space:nowrap}.social-content{padding:0 22px 22px;flex:1}.post-preview{border-radius:16px;overflow:hidden;background:#f2f4f7;min-height:300px;display:flex;flex-direction:column}.post-preview img{width:100%;height:300px;object-fit:cover;background:#eef0f3}.post-copy{padding:15px 16px 17px}.post-copy p{margin:0;color:#4d5663;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}.post-meta{color:#8a929d;font-size:.76rem;margin-top:10px}.video-frame{width:100%;aspect-ratio:16/9;background:#10151d;overflow:hidden}.video-frame iframe{width:100%;height:100%;border:0;display:block}.video-placeholder{height:100%;min-height:260px;display:grid;place-items:center;color:white;text-align:center;padding:25px;background:linear-gradient(145deg,#252d3b,#090d14)}.video-placeholder span{font-size:3rem;color:#ff3030}.video-placeholder p{color:#c6ccd5;margin:8px 0 0}.video-info{padding:14px 16px}.video-info strong{display:block;font-size:.98rem;line-height:1.35}.video-info small{color:var(--muted)}.card-bottom{padding:0 22px 22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-pink{background:var(--pink);color:#fff}.btn-dark{background:var(--dark);color:#fff}.card-bottom .btn{width:100%}.empty-note{padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem;min-height:180px;display:grid;place-items:center}.empty-note strong{display:block;color:var(--ink);margin-bottom:5px}
-    .history{padding:70px 0 76px}.history-head{max-width:740px;margin:0 auto 36px;text-align:center}.history-head .eyebrow{justify-content:center;color:var(--blue)}.history-head h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.045em;margin:12px 0}.history-head p{color:var(--muted);margin:0}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.milestone{border:1px solid var(--line);border-radius:18px;padding:23px 22px;background:#fff}.year{font:800 1.65rem Manrope;color:var(--pink);letter-spacing:-.04em}.milestone:nth-child(2) .year{color:var(--green)}.milestone:nth-child(3) .year{color:var(--blue)}.milestone h3{font-size:1.12rem;line-height:1.3;margin:8px 0}.milestone p{color:var(--muted);font-size:.92rem;margin:0}
-    .board{padding:70px 0 78px;background:var(--soft)}.board-head{text-align:center;margin:0 auto 34px}.board-head .eyebrow{justify-content:center}.board-head h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.045em;margin:10px 0}.board-head p{color:var(--muted);margin:0}.board-group{margin-top:30px}.board-group h3{font-size:1.18rem;margin:0 0 14px}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.person strong{display:block;font-size:.95rem}.person span{color:var(--muted);font-size:.84rem}.mandate{text-align:center;color:#858d98;font-size:.82rem;margin-top:26px}
-    .projects{padding:48px 0}.projects-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.projects-copy{max-width:590px}.projects-copy h2{font-size:1.45rem;margin:0 0 5px}.projects-copy p{color:var(--muted);margin:0}.events{display:flex;align-items:center;gap:15px}.event-logo{width:116px;height:100px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px}
-    .contact{padding:42px 0;background:var(--dark);color:#fff}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact h2{font:800 1.35rem Manrope;margin:0 0 4px}.contact p{margin:0;color:#c5ccd6}.contact-actions{display:flex;flex-wrap:wrap;gap:10px}.contact-actions a{padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:.88rem}.contact-actions a:hover{background:rgba(255,255,255,.1)}footer{padding:18px 0;color:#7b8491;font-size:.82rem}.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){.head{height:76px}.brand{width:230px}.social{padding:52px 0 58px}.social-grid,.timeline{grid-template-columns:1fr}.history,.board{padding:56px 0}.people{grid-template-columns:repeat(2,1fr)}.projects-inner,.contact-inner{align-items:flex-start;flex-direction:column}.event-logo{width:105px;height:92px}}
-    @media(max-width:450px){.wrap{width:calc(100% - 28px)}.brand{width:190px}.head-link{font-size:.75rem;padding:8px 11px}.section-intro h1{font-size:2.45rem}.card-top{padding:19px 17px 15px}.social-content{padding:0 17px 18px}.card-bottom{padding:0 17px 18px}.people{grid-template-columns:1fr}.post-preview img{height:260px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jovem Interativo — Rompendo limites pela fé</title>
+<meta name="description" content="Grupo interdenominacional de jovens evangélicos e associação sociocultural de Lagarto (SE): prevenção às drogas, música, ações sociais e comunicação.">
+<meta name="theme-color" content="#1e1a19">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portal Jovem Interativo">
+<meta property="og:title" content="Jovem Interativo — Rompendo limites pela fé">
+<meta property="og:description" content="Grupo interdenominacional de jovens evangélicos e associação sociocultural de Lagarto (SE): prevenção às drogas, música, ações sociais e comunicação.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-ji.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Associação Sócio-Cultural Jovem Interativo","alternateName":"Jovem Interativo","taxID":"15.000.214/0001-35","foundingDate":"2011-12-15","email":"joveminterativo@msn.com","telephone":"+55-79-98837-9905","address":{"@type":"PostalAddress","streetAddress":"Avenida Augusto Franco, 1009 – Ademar de Carvalho","addressLocality":"Lagarto","addressRegion":"SE","postalCode":"49400-000","addressCountry":"BR"},"sameAs":["https://instagram.com/joveminterativo","https://www.youtube.com/@TvJovemInterativo"]}</script>
 </head>
-<body>
-  <div class="colorbar"></div>
-  <header><div class="wrap head">
-    <a class="brand" href="#inicio" aria-label="Jovem Interativo - início"><img src="assets/logo-jovem-interativo-horizontal.jpg" alt="Jovem Interativo"></a>
-    <a class="head-link" href="#redes">Acompanhe nossas redes ↗</a>
-  </div></header>
-  <main id="inicio">
-    <section class="social" id="redes">
-      <div class="wrap">
-        <div class="section-intro"><span class="eyebrow">Instagram + YouTube</span><h1>Fique por dentro.</h1><p>Publicações, registros, vídeos e momentos do Jovem Interativo. Escolha uma rede e acompanhe.</p></div>
-        <div class="social-grid">
-          <article class="social-card instagram">
-            <div class="card-top"><div class="platform"><span class="platform-icon" aria-hidden="true">◎</span><div><h2>Instagram</h2><small>@joveminterativo</small></div></div><a class="follow" href="https://instagram.com/joveminterativo" target="_blank" rel="noopener">Seguir ↗</a></div>
-            <div class="social-content" id="instagram-latest"><div class="empty-note"><div><strong>Última publicação</strong>Carregando publicação mais recente…</div></div></div>
-            <div class="card-bottom"><a class="btn btn-pink" href="https://instagram.com/joveminterativo" target="_blank" rel="noopener">Ver no Instagram ↗</a></div>
-          </article>
-          <article class="social-card youtube">
-            <div class="card-top"><div class="platform"><span class="platform-icon" aria-hidden="true">▶</span><div><h2>TV Jovem Interativo</h2><small>Canal oficial no YouTube</small></div></div><a class="follow" href="https://www.youtube.com/@TvJovemInterativo" target="_blank" rel="noopener">Inscrever-se ↗</a></div>
-            <div class="social-content" id="youtube-latest"><div class="empty-note"><div><strong>Último vídeo</strong>Carregando vídeo mais recente…</div></div></div>
-            <div class="card-bottom"><a class="btn btn-dark" href="https://www.youtube.com/@TvJovemInterativo" target="_blank" rel="noopener">Ver canal no YouTube ↗</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<body data-page="home">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="site-header"></header>
+<main id="conteudo">
 
-    <section class="history" id="historia"><div class="wrap">
-      <div class="history-head"><span class="eyebrow">Nossa trajetória</span><h2>Uma história construída em comunidade.</h2><p>Da interação entre jovens de diferentes igrejas ao desenvolvimento de projetos sociais, culturais e de comunicação.</p></div>
-      <div class="timeline">
-        <article class="milestone"><div class="year">2008</div><h3>Nasce o Portal Jovem Interativo</h3><p>O portal foi oficialmente lançado em 1º de maio de 2008, com a missão de unir e fortalecer a juventude cristã por meio da comunicação e da interatividade.</p></article>
-        <article class="milestone"><div class="year">2011</div><h3>Constituição da ASCJI</h3><p>A Associação Sócio-Cultural Jovem Interativo é constituída para ampliar e organizar iniciativas sociais, culturais e artísticas.</p></article>
-        <article class="milestone"><div class="year">2012</div><h3>Primeira edição do Canta Lagarto</h3><p>O evento teve sua primeira edição em 8 de dezembro de 2012, reunindo a comunidade em uma celebração de música, louvor e adoração.</p></article>
-      </div>
-    </div></section>
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Rompendo limites pela fé</h1>
+      <p class="lead">Jovens evangélicos de Lagarto (SE) que levam a fé para a rua: eventos, ações sociais e comunicação.</p>
+      <div class="actions"><a class="btn" href="projetos.html">Conheça os projetos</a><a class="btn btn--ghost" data-link="instagram" href="https://instagram.com/joveminterativo" target="_blank" rel="noopener">Siga no Instagram</a></div>
+    </div>
+    <div class="bars" aria-label="Três projetos do Jovem Interativo">
+      <a class="bar" href="projetos.html#blitz"><img src="assets/img/fotos/blitz-lagarto-marcha.jpg" alt="Marcha da Blitz a Favor da Vida pelas ruas de Lagarto" width="636" height="477"><span>Blitz a Favor da Vida</span></a>
+      <a class="bar" href="projetos.html#canta-lagarto"><img src="assets/img/fotos/canta-lagarto-multidao.jpg" alt="Multidão no Canta Lagarto" width="960" height="374"><span>Canta Lagarto</span></a>
+      <a class="bar" href="projetos.html#jovens-do-bem"><img src="assets/img/fotos/jovens-do-bem-cestas.jpg" alt="Famílias recebendo cestas do projeto Jovens do Bem" width="870" height="604"><span>Jovens do Bem</span></a>
+    </div>
+  </div>
+</section>
 
-    <section class="board" id="diretoria"><div class="wrap">
-      <div class="board-head"><span class="eyebrow">Gestão institucional</span><h2>Diretoria da ASCJI</h2><p>Composição da associação para o mandato 2024–2029.</p></div>
-      <div class="board-group"><h3>Diretoria executiva</h3><div class="people">
-        <div class="person"><strong>Evenilson Batista dos Santos</strong><span>Presidente</span></div>
-        <div class="person"><strong>Edilson Martins dos Santos</strong><span>Vice-presidente</span></div>
-        <div class="person"><strong>Natan Teixeira de Jesus</strong><span>Diretor administrativo</span></div>
-        <div class="person"><strong>Jeane Cristina dos Santos</strong><span>Diretora financeira</span></div>
-        <div class="person"><strong>Michael Bruno Maciel Santos</strong><span>2º tesoureiro</span></div>
-        <div class="person"><strong>Roberto Rodrigues dos Santos</strong><span>Secretário-geral</span></div>
-      </div></div>
-      <div class="board-group"><h3>Conselho fiscal</h3><div class="people">
-        <div class="person"><strong>Fagner de Jesus Oliveira</strong><span>Conselho fiscal</span></div>
-        <div class="person"><strong>Carlos Vital Oliveira Souza</strong><span>Conselho fiscal</span></div>
-        <div class="person"><strong>Anderson Correia Santos</strong><span>Conselho fiscal</span></div>
-      </div></div>
-      <div class="board-group"><h3>Assessoria e coordenação</h3><div class="people">
-        <div class="person"><strong>Deyvid Kenned Teixeira de Jesus</strong><span>Assessor jurídico · Presidente de honra</span></div>
-        <div class="person"><strong>Ivna Ariane Bispo dos Santos</strong><span>Assessora de comunicação</span></div>
-        <div class="person"><strong>Samuel Silva</strong><span>Coordenador da Blitz a Favor da Vida</span></div>
-      </div></div>
-      <p class="mandate">Mandato: 08/07/2024 a 08/07/2029. Dados pessoais de identificação foram omitidos.</p>
-    </div></section>
+<section class="section section--mist">
+  <div class="container about">
+    <div>
+      <span class="tick"></span><h2>Quem somos</h2>
+      <p>O Jovem Interativo é uma equipe cheia de garra, de inspiração divina e de muita fé. Reúne jovens de várias igrejas evangélicas de Sergipe — assembleianos, batistas, presbiterianos, adventistas e outras denominações — com um foco em comum: o crescimento do Reino de Deus, que vai além das quatro paredes do templo.</p>
+      <p>Hoje somos a Associação Sócio-Cultural Jovem Interativo (ASCJI), com sede em Lagarto. Apoiamos e desenvolvemos ações nas áreas social, cultural e artística, com atenção especial a quem vive em situação de risco social.</p>
+      <a class="more" href="sobre.html">Leia nossa história</a>
+    </div>
+    <div>
+      <blockquote class="motto">“Eu vim para que todos tenham vida e vida em abundância.”<small>Lema da associação, no art. 2º do Estatuto</small></blockquote>
+      <dl class="facts">
+        <div><dt>Portal no ar desde</dt><dd>1º de maio de 2008</dd></div>
+        <div><dt>Associação constituída em</dt><dd>15 de dezembro de 2011</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    <section class="projects"><div class="wrap projects-inner">
-      <div class="projects-copy"><h2>Projetos e iniciativas</h2><p>Conheça também duas ações realizadas pelo Jovem Interativo: Canta Lagarto e Blitz a Favor da Vida.</p></div>
-      <div class="events" aria-label="Logotipos de eventos realizados pelo Jovem Interativo"><img class="event-logo" src="assets/logo-canta-lagarto.png" alt="Logotipo Canta Lagarto"><img class="event-logo" src="assets/logo-blitz-vida.png" alt="Logotipo Blitz a Favor da Vida"></div>
-    </div></section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="tick"></span><h2>O que fazemos</h2><p>Prevenção, música, assistência e comunicação: projetos que nasceram da vida dos jovens da cidade.</p></div><a class="more" href="projetos.html">Ver todos os projetos</a></div>
+    <article class="proj-lead">
+      <div class="ph"><img src="assets/img/fotos/blitz-itabaiana-praca.jpg" alt="Estudantes assistem a apresentação teatral da Blitz a Favor da Vida em Itabaiana" loading="lazy"></div>
+      <div class="txt"><h3>Blitz a Favor da Vida</h3><p>Campanha social de esclarecimento e combate ao uso do crack. Marchas, teatro, música e palestras que levam informação a estudantes e a toda a sociedade.</p><a href="projetos.html#blitz">Saiba mais</a></div>
+    </article>
+    <div class="proj-grid">
+      <article class="proj"><div class="ph"><img src="assets/img/fotos/canta-lagarto-palco.jpg" alt="Equipe no palco do Canta Lagarto" loading="lazy"></div><h3>Canta Lagarto</h3><p>Encontro de louvor e adoração para reestruturar famílias e reintegrar jovens às suas igrejas.</p><a href="projetos.html#canta-lagarto">Saiba mais</a></article>
+      <article class="proj"><div class="ph"><img src="assets/img/fotos/jovens-do-bem-cestas.jpg" alt="Cestas de alimentos da agricultura familiar" loading="lazy"></div><h3>Jovens do Bem</h3><p>Distribuição de alimentos da agricultura familiar a famílias em insegurança alimentar, em parceria com a CONAB.</p><a href="projetos.html#jovens-do-bem">Saiba mais</a></article>
+      <article class="proj"><div class="ph"><img src="assets/img/fotos/portal-equipe-oracao.jpg" alt="Equipe do portal reunida em oração" loading="lazy"></div><h3>Portal e Web Rádio</h3><p>Comunicação feita por jovens, para jovens: cobertura de eventos, entrevistas e uma rádio que dá voz a novas lideranças.</p><a href="projetos.html#portal">Saiba mais</a></article>
+    </div>
+  </div>
+</section>
 
-    <section class="contact" id="contato"><div class="wrap contact-inner">
-      <div><h2>Fale com o Jovem Interativo</h2><p>Lagarto, Sergipe · Comunicação e parcerias</p></div>
-      <div class="contact-actions"><a href="https://wa.me/5579998278948" target="_blank" rel="noopener">WhatsApp · (79) 99827-8948</a><a href="mailto:joveminterativo@msn.com">E-mail</a></div>
-    </div></section>
-  </main>
-  <footer><div class="wrap footer-row"><span>© <span id="year"></span> Jovem Interativo</span><span>Fé, juventude e comunicação.</span></div></footer>
-  <script>
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const dateLabel = value => { if(!value) return ''; const d = new Date(value); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}); };
-    async function loadLatest(){
-      document.getElementById('year').textContent = new Date().getFullYear();
-      try {
-        const response = await fetch('data/latest.json?cache=' + Date.now(), {cache:'no-store'});
-        if(!response.ok) throw new Error('feed indisponível');
-        const data = await response.json();
-        const ig = data.instagram;
-        const igBox = document.getElementById('instagram-latest');
-        if(ig && ig.permalink){
-          const image = ig.media_url || ig.thumbnail_url;
-          igBox.innerHTML = `<div class="post-preview">${image ? `<a href="${esc(ig.permalink)}" target="_blank" rel="noopener"><img src="${esc(image)}" alt="Publicação mais recente do Instagram" loading="lazy"></a>` : ''}<div class="post-copy"><p>${esc(ig.caption || 'Confira a publicação mais recente do Jovem Interativo no Instagram.')}</p><div class="post-meta">${esc(dateLabel(ig.timestamp))}</div></div></div>`;
-        } else { igBox.innerHTML = '<div class="empty-note"><div><strong>Instagram</strong>Configure a conexão segura com a API da Meta para exibir a publicação mais recente aqui.</div></div>'; }
-        const yt = data.youtube;
-        const ytBox = document.getElementById('youtube-latest');
-        if(yt && yt.videoId){
-          ytBox.innerHTML = `<div class="post-preview"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.videoId)}" title="${esc(yt.title || 'Último vídeo do Jovem Interativo')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><strong>${esc(yt.title || 'Vídeo mais recente')}</strong><small>${esc(dateLabel(yt.publishedAt))}</small></div></div>`;
-        } else { ytBox.innerHTML = '<div class="empty-note"><div><strong>YouTube</strong>Configure a chave da API do YouTube para exibir automaticamente o vídeo mais recente.</div></div>'; }
-      } catch(error) {
-        document.getElementById('instagram-latest').innerHTML = '<div class="empty-note"><div><strong>Última publicação</strong>O feed ainda não foi configurado. Acesse o perfil oficial pelo botão abaixo.</div></div>';
-        document.getElementById('youtube-latest').innerHTML = '<div class="empty-note"><div><strong>Último vídeo</strong>O feed ainda não foi configurado. Acesse o canal oficial pelo botão abaixo.</div></div>';
-      }
-    }
-    loadLatest();
-  </script>
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head"><div><span class="tick"></span><h2 id="home-news-title">Notícias</h2><p id="home-news-sub"></p></div><a class="more" href="noticias.html">Todas as notícias</a></div>
+    <div id="home-news" class="news-top"><p class="loading">Carregando notícias…</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="tick"></span><h2>Próximos eventos</h2></div><a class="more" href="eventos.html">Agenda e eventos realizados</a></div>
+    <div id="home-events"><p class="loading">Carregando agenda…</p></div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head"><div><span class="tick"></span><h2>Acompanhe o dia a dia</h2><p>As novidades saem primeiro nas nossas redes.</p></div><a class="more" href="midia.html">Vídeos e publicações</a></div>
+    <div class="social" id="home-social"></div>
+    <div class="videos" id="home-videos"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two">
+    <div><span class="tick"></span><h2>Vamos conversar?</h2></div>
+    <div><p>Quer conhecer, apoiar ou levar uma ação do Jovem Interativo para a sua igreja, escola ou comunidade? Fale com a equipe.</p><a class="btn" href="contato.html">Entrar em contato</a></div>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<noscript><p style="padding:1rem;text-align:center">Ative o JavaScript para ver o menu, as notícias e os eventos.</p></noscript>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

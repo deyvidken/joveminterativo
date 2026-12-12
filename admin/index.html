@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — Portal Jovem Interativo</title>
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo-ji.svg">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+
+<header class="adm-top">
+  <div class="container">
+    <a class="brand" href="../index.html" title="Ver o site"><img src="../assets/img/logo-ji.svg" alt="" width="40" height="40"><span class="wm">jovem<b>interativo</b><i>painel</i></span></a>
+    <div class="adm-user" id="who" hidden>
+      <span id="repo-label"></span>
+      <a class="btn btn--sm btn--ghost" href="../index.html" target="_blank" rel="noopener">Ver o site</a>
+      <button class="btn btn--sm btn--ghost" id="logout" type="button">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="container adm-main">
+
+  <!-- ENTRAR -->
+  <section id="login" class="login" hidden>
+    <h1>Entrar no painel</h1>
+    <p>Este painel publica notícias e eventos direto no site. Você só precisa fazer isso uma vez por aparelho: cole o código de acesso (token) do GitHub. <a href="#" id="open-help">Como gerar o token?</a></p>
+    <form id="login-form" autocomplete="off">
+      <label>Repositório do site <small>no formato usuario/nome-do-repositorio</small>
+        <input id="f-repo" required placeholder="deyvidken/portal-joveminterativo" spellcheck="false"></label>
+      <label>Token de acesso do GitHub
+        <input id="f-token" type="password" required placeholder="github_pat_…" spellcheck="false" autocomplete="off"></label>
+      <details><summary>Opções avançadas</summary>
+        <label>Branch <input id="f-branch" value="main" spellcheck="false"></label>
+        <label>Pasta do site dentro do repositório <small>deixe vazio se o site está na raiz</small><input id="f-base" placeholder="(raiz)" spellcheck="false"></label>
+      </details>
+      <label class="inline"><input type="checkbox" id="f-remember"> Lembrar neste aparelho</label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="msg" id="login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="news" aria-selected="true">Notícias</button>
+      <button role="tab" data-tab="events" aria-selected="false">Eventos</button>
+      <button role="tab" data-tab="media" aria-selected="false">Vídeos e Instagram</button>
+      <button role="tab" data-tab="help" aria-selected="false">Ajuda</button>
+    </div>
+
+    <!-- NOTÍCIAS -->
+    <div class="pane" id="pane-news">
+      <div id="news-list-view">
+        <div class="bar"><button class="btn" id="news-new" type="button">+ Nova notícia</button><input type="search" id="news-q" placeholder="Buscar nas notícias" aria-label="Buscar nas notícias"></div>
+        <div id="news-rows" class="rows"></div>
+      </div>
+      <form id="news-form" class="editor" hidden>
+        <h2 id="news-form-title">Nova notícia</h2>
+        <label>Título <input id="n-titulo" required maxlength="160"></label>
+        <div class="grid2">
+          <label>Data <input id="n-data" type="date" required></label>
+          <label>Categoria <input id="n-cat" list="cats" required placeholder="Notícias, Eventos…" autocomplete="off"><datalist id="cats"></datalist></label>
+        </div>
+        <label>Resumo <small>aparece na lista e ao compartilhar. Se deixar vazio, usamos o começo do texto.</small>
+          <textarea id="n-resumo" rows="2" maxlength="220"></textarea></label>
+        <div class="field"><span class="lbl">Foto de capa <small>opcional</small></span>
+          <div class="cover-box"><img id="n-cover-img" alt="" hidden><div><input type="file" id="n-cover" accept="image/*"><button type="button" class="btn btn--sm btn--ghost" id="n-cover-rm" hidden>Remover foto</button></div></div></div>
+        <div class="field"><span class="lbl">Texto</span>
+          <div class="toolbar" id="tb" role="toolbar" aria-label="Formatação">
+            <button type="button" data-cmd="bold" title="Negrito"><b>N</b></button>
+            <button type="button" data-cmd="italic" title="Itálico"><i>I</i></button>
+            <button type="button" data-cmd="h2" title="Título">Título</button>
+            <button type="button" data-cmd="h3" title="Subtítulo">Subtítulo</button>
+            <button type="button" data-cmd="ul" title="Lista">• Lista</button>
+            <button type="button" data-cmd="ol" title="Lista numerada">1. Lista</button>
+            <button type="button" data-cmd="quote" title="Citação">“ Citação</button>
+            <button type="button" data-cmd="link" title="Inserir link">Link</button>
+            <button type="button" data-cmd="image" title="Inserir foto">Foto</button>
+            <button type="button" data-cmd="video" title="Inserir vídeo do YouTube">Vídeo</button>
+            <button type="button" data-cmd="clear" title="Limpar formatação">Limpar</button>
+            <input type="file" id="n-img-file" accept="image/*" hidden>
+          </div>
+          <div id="n-body" class="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto da notícia"></div>
+        </div>
+        <div class="checks">
+          <label class="inline"><input type="checkbox" id="n-pub" checked> Publicada (aparece no site)</label>
+          <label class="inline"><input type="checkbox" id="n-dest"> Destaque na página inicial</label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="n-save">Publicar</button>
+          <button class="btn btn--ghost" type="button" id="n-cancel">Cancelar</button>
+          <button class="btn btn--danger" type="button" id="n-del" hidden>Excluir notícia</button>
+        </div>
+        <p class="msg" id="n-msg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- EVENTOS -->
+    <div class="pane" id="pane-events" hidden>
+      <div id="ev-list-view">
+        <div class="bar"><button class="btn" id="ev-new" type="button">+ Novo evento</button></div>
+        <div id="ev-rows" class="rows"></div>
+      </div>
+      <form id="ev-form" class="editor" hidden>
+        <h2 id="ev-form-title">Novo evento</h2>
+        <label>Nome do evento <input id="e-titulo" required maxlength="140"></label>
+        <div class="grid3">
+          <label>Data <input id="e-data" type="date" required></label>
+          <label>Termina em <small>se durar mais de um dia</small><input id="e-fim" type="date"></label>
+          <label>Horário <input id="e-hora" placeholder="19h30"></label>
+        </div>
+        <label>Local <input id="e-local" placeholder="Praça de Eventos Tanque Grande, Lagarto/SE"></label>
+        <label>Descrição <textarea id="e-desc" rows="3" maxlength="400"></textarea></label>
+        <label>Link para mais informações <small>opcional (inscrição, Instagram…)</small><input id="e-link" type="url" placeholder="https://"></label>
+        <div class="field"><span class="lbl">Cartaz ou foto <small>opcional</small></span>
+          <div class="cover-box"><img id="e-img-prev" alt="" hidden><div><input type="file" id="e-img" accept="image/*"><button type="button" class="btn btn--sm btn--ghost" id="e-img-rm" hidden>Remover imagem</button></div></div></div>
+        <label class="inline"><input type="checkbox" id="e-pub" checked> Publicado (aparece no site)</label>
+        <div class="actions">
+          <button class="btn" type="submit" id="e-save">Publicar</button>
+          <button class="btn btn--ghost" type="button" id="e-cancel">Cancelar</button>
+          <button class="btn btn--danger" type="button" id="e-del" hidden>Excluir evento</button>
+        </div>
+        <p class="msg" id="e-msg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- MÍDIA -->
+    <div class="pane" id="pane-media" hidden>
+      <form id="media-form" class="editor">
+        <h2>Vídeos do YouTube e publicações do Instagram</h2>
+        <p>Cole os links. Eles aparecem na página <strong>Mídia</strong> e na página inicial.</p>
+        <label>ID do canal do YouTube <small>opcional. Com ele, o site mostra sozinho os vídeos mais recentes, sem você precisar colar links. Começa com “UC”.</small>
+          <input id="m-chan" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" spellcheck="false"></label>
+        <label>Vídeos em destaque <small>um por linha. Pode escrever o título depois de uma barra: https://youtu.be/xxxx | Título do vídeo</small>
+          <textarea id="m-vids" rows="6" spellcheck="false"></textarea></label>
+        <label>Publicações do Instagram <small>um link por linha (de uma publicação ou reel: instagram.com/p/…)</small>
+          <textarea id="m-ig" rows="5" spellcheck="false"></textarea></label>
+        <div class="actions"><button class="btn" type="submit" id="m-save">Salvar e publicar</button></div>
+        <p class="msg" id="m-msg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- AJUDA -->
+    <div class="pane" id="pane-help" hidden>
+      <div class="editor help" id="help-box">
+        <h2>Como usar o painel</h2>
+        <h3>Publicar uma notícia</h3>
+        <ol><li>Em <strong>Notícias</strong>, clique em <strong>+ Nova notícia</strong>.</li><li>Escreva o título, escolha a data e a categoria e digite o texto. Para colocar fotos no texto, use o botão <strong>Foto</strong>.</li><li>Clique em <strong>Publicar</strong>. O site é atualizado em 1 a 2 minutos.</li></ol>
+        <p>Para tirar uma notícia do ar sem apagar, desmarque <strong>Publicada</strong>.</p>
+        <h3>Gerar o token de acesso (uma vez)</h3>
+        <ol>
+          <li>Entre no GitHub com a conta dona do repositório e abra <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+          <li>Dê um nome (ex.: “Painel Jovem Interativo”) e escolha uma validade (ex.: 1 ano).</li>
+          <li>Em <strong>Repository access</strong>, marque <strong>Only select repositories</strong> e escolha apenas o repositório do site.</li>
+          <li>Em <strong>Permissions → Repository permissions</strong>, deixe <strong>Contents</strong> como <strong>Read and write</strong>.</li>
+          <li>Clique em <strong>Generate token</strong>, copie o código (<code>github_pat_…</code>) e cole na tela de entrada deste painel.</li>
+        </ol>
+        <p><strong>Cuidado:</strong> quem tiver o token consegue alterar o site. Não envie por WhatsApp para quem não deve ter acesso. Se perder o aparelho, apague o token no GitHub e gere outro.</p>
+        <h3>Dicas</h3>
+        <ul><li>Fotos são reduzidas automaticamente (máx. 1600 px) para o site carregar rápido.</li><li>Eventos com data futura aparecem em “Próximos eventos”. Depois da data passam sozinhos para “Eventos realizados”.</li><li>Cada publicação vira um registro no histórico do GitHub, então é possível desfazer qualquer alteração.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="admin.js"></script>
+</body>
+</html>

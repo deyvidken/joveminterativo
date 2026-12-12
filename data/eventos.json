@@ -1,0 +1,136 @@
+{
+ "itens": [
+  {
+   "id": "canta-lagarto-2012",
+   "titulo": "1ª edição do Canta Lagarto",
+   "data": "2012-12-08",
+   "hora": "",
+   "local": "Praça de Eventos Tanque Grande, Lagarto/SE",
+   "descricao": "Marcha da Praça da Caixa d'Água até o Tanque Grande, com louvor do Ministério Filhos da Verdade e adoração com o Ministério Adoração Sem Limites (Maceió/AL).",
+   "imagem": "assets/img/fotos/canta-lagarto-multidao.jpg",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "blitz-a-favor-da-vida-lagarto-2011",
+   "titulo": "Blitz a Favor da Vida em Lagarto",
+   "data": "2011-12-19",
+   "hora": "",
+   "local": "Praça Filomeno Hora, Lagarto/SE",
+   "descricao": "Caminhada até a praça de eventos Tanque Grande, apresentações teatrais, musicais e palestras contra o crack, com estudantes de escolas municipais e estaduais.",
+   "imagem": "assets/img/fotos/blitz-lagarto-marcha.jpg",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "celebrai-2008",
+   "titulo": "Celebrai 2008",
+   "data": "2008-03-28",
+   "hora": "",
+   "local": "Simão Dias/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "show-com-os-gauchinhos-de-deus",
+   "titulo": "Show com Os Gauchinhos de Deus",
+   "data": "2008-03-27",
+   "hora": "",
+   "local": "Lagarto/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "sermao-do-monte-2008",
+   "titulo": "Sermão do Monte 2008",
+   "data": "2008-03-21",
+   "hora": "",
+   "local": "Aracaju/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "aracaju-153-anos",
+   "titulo": "Aracaju 153 Anos",
+   "data": "2008-03-18",
+   "hora": "",
+   "local": "Aracaju/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "lazaro-em-estancia",
+   "titulo": "Lázaro em Estância",
+   "data": "2008-01-26",
+   "hora": "",
+   "local": "Estância/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "ii-lagospel-music",
+   "titulo": "II LaGospel Music",
+   "data": "2008-01-05",
+   "hora": "",
+   "local": "Lagarto/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "dia-dos-evangelicos-em-lagarto",
+   "titulo": "Dia dos Evangélicos em Lagarto",
+   "data": "2007-12-26",
+   "hora": "",
+   "local": "Lagarto/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "show-com-j-neto-em-lagarto",
+   "titulo": "Show com J. Neto em Lagarto",
+   "data": "2007-12-01",
+   "hora": "",
+   "local": "Lagarto/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  },
+  {
+   "id": "projeto-jonas-lagarto",
+   "titulo": "Projeto Jonas - Lagarto",
+   "data": "2007-11-10",
+   "hora": "",
+   "local": "Lagarto/SE",
+   "descricao": "",
+   "imagem": "",
+   "link": "",
+   "publicado": true,
+   "acervo": true
+  }
+ ]
+}
