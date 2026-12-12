@@ -1,238 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DNS – Redes de Computadores – PROFCOMP/IFS</title>
-<meta name="description" content="Seminário sobre DNS: configuração no Registro.br, hospedagem e resolução de nome para IP.">
-<style>
-:root{--ink:#14213d;--paper:#f7f5ef;--card:#fff;--blue:#1d4ed8;--amber:#f59e0b;--line:#d9d5c7;--muted:#51586b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(2.2rem,6vw,3.6rem)}
-h2{font-size:1.9rem;margin-top:0}
-h3{font-size:1.2rem}
-a{color:var(--blue)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{background:var(--ink);color:#fff;padding:48px 0 40px}
-header p{margin:.2em 0;color:#cfd6e8}
-header .inst{color:var(--amber);font-weight:700;letter-spacing:.02em}
-header ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;color:#fff}
-header b{color:#fff}
-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:var(--blue);text-decoration:underline}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-.lead{font-size:1.2rem;max-width:62ch}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);padding:16px 18px}
-.box p{margin:0;color:var(--muted)}
-.box h3{margin-bottom:.2em}
-.lookup{background:var(--card);border:2px solid var(--ink);padding:20px}
-.lookup form{display:flex;gap:10px;flex-wrap:wrap}
-.lookup input{flex:1 1 240px;font:inherit;padding:10px 12px;border:1px solid var(--ink);background:#fff}
-button{font:inherit;font-weight:700;padding:10px 20px;background:var(--blue);color:#fff;border:0;cursor:pointer}
-button:hover{background:#1e40af}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-#res{margin-top:16px;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;min-height:3em}
-#res .ip{display:inline-block;background:var(--ink);color:var(--amber);padding:2px 10px;margin:2px 6px 2px 0}
-#res .err{color:#b91c1c}
-.note{font-size:.9rem;color:var(--muted)}
-figure{margin:24px 0;background:var(--card);border:1px solid var(--line);padding:14px}
-figure svg,figure img{width:100%;height:auto;display:block}
-figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
-th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}
-th{background:var(--ink);color:#fff}
-td:nth-child(1),td:nth-child(2),td:nth-child(3){font-family:ui-monospace,Consolas,monospace}
-ol.steps{padding-left:1.2em}
-ol.steps li{margin:.4em 0}
-code{font-family:ui-monospace,Consolas,monospace;background:#ece8da;padding:1px 6px}
-.shot{border:2px dashed var(--line);padding:28px;text-align:center;color:var(--muted);background:#fbfaf6}
-footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Jovem Interativo — grupo interdenominacional, associação sociocultural e portal de comunicação de Lagarto, Sergipe.">
+  <title>Jovem Interativo | Fique por dentro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#d80b78;--green:#078f45;--blue:#079bd5;--ink:#17191d;--muted:#68717e;--line:#e8ebef;--soft:#f7f8fa;--dark:#111827;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6;background:#fff}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .colorbar{height:6px;background:linear-gradient(90deg,var(--pink) 0 33.33%,var(--green) 33.33% 66.66%,var(--blue) 66.66%)}
+    header{background:#fff;border-bottom:1px solid var(--line)}.head{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:block;width:285px;max-width:58vw}.brand img{width:100%;height:auto;object-fit:contain}.head-link{font-weight:800;font-size:.9rem;border:1px solid var(--line);padding:10px 17px;border-radius:999px}.head-link:hover{border-color:var(--pink);color:var(--pink)}
+    h1,h2,h3{font-family:Manrope,'DM Sans',sans-serif}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:'';width:22px;height:3px;border-radius:4px;background:currentColor}
+    .social{padding:64px 0 72px;background:radial-gradient(circle at 90% 5%,rgba(7,155,213,.08),transparent 27%),radial-gradient(circle at 4% 90%,rgba(216,11,120,.06),transparent 25%),#fbfcfd}.section-intro{text-align:center;max-width:730px;margin:0 auto 34px}.section-intro .eyebrow{justify-content:center}.section-intro h1{font-size:clamp(2.35rem,5vw,4rem);line-height:1.08;letter-spacing:-.055em;margin:12px 0}.section-intro p{color:var(--muted);margin:0;font-size:1.03rem}
+    .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.social-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 12px 35px rgba(17,24,39,.055);display:flex;flex-direction:column;min-width:0}.card-top{padding:22px 23px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px}.platform{display:flex;align-items:center;gap:12px;min-width:0}.platform-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;color:#fff;font-size:1.45rem;font-weight:800}.instagram .platform-icon{background:linear-gradient(145deg,#8134af,#dd2a7b,#feda75)}.youtube .platform-icon{background:#e62117}.platform h2{font-size:1.18rem;margin:0;line-height:1.2}.platform small{color:var(--muted);font-weight:600}.follow{font-size:.82rem;font-weight:800;color:var(--pink);white-space:nowrap}.social-content{padding:0 22px 22px;flex:1}.post-preview{border-radius:16px;overflow:hidden;background:#f2f4f7;min-height:300px;display:flex;flex-direction:column}.post-preview img{width:100%;height:300px;object-fit:cover;background:#eef0f3}.post-copy{padding:15px 16px 17px}.post-copy p{margin:0;color:#4d5663;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}.post-meta{color:#8a929d;font-size:.76rem;margin-top:10px}.video-frame{width:100%;aspect-ratio:16/9;background:#10151d;overflow:hidden}.video-frame iframe{width:100%;height:100%;border:0;display:block}.video-placeholder{height:100%;min-height:260px;display:grid;place-items:center;color:white;text-align:center;padding:25px;background:linear-gradient(145deg,#252d3b,#090d14)}.video-placeholder span{font-size:3rem;color:#ff3030}.video-placeholder p{color:#c6ccd5;margin:8px 0 0}.video-info{padding:14px 16px}.video-info strong{display:block;font-size:.98rem;line-height:1.35}.video-info small{color:var(--muted)}.card-bottom{padding:0 22px 22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-pink{background:var(--pink);color:#fff}.btn-dark{background:var(--dark);color:#fff}.card-bottom .btn{width:100%}.empty-note{padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem;min-height:180px;display:grid;place-items:center}.empty-note strong{display:block;color:var(--ink);margin-bottom:5px}
+    .history{padding:70px 0 76px}.history-head{max-width:740px;margin:0 auto 36px;text-align:center}.history-head .eyebrow{justify-content:center;color:var(--blue)}.history-head h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.045em;margin:12px 0}.history-head p{color:var(--muted);margin:0}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.milestone{border:1px solid var(--line);border-radius:18px;padding:23px 22px;background:#fff}.year{font:800 1.65rem Manrope;color:var(--pink);letter-spacing:-.04em}.milestone:nth-child(2) .year{color:var(--green)}.milestone:nth-child(3) .year{color:var(--blue)}.milestone h3{font-size:1.12rem;line-height:1.3;margin:8px 0}.milestone p{color:var(--muted);font-size:.92rem;margin:0}
+    .board{padding:70px 0 78px;background:var(--soft)}.board-head{text-align:center;margin:0 auto 34px}.board-head .eyebrow{justify-content:center}.board-head h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.045em;margin:10px 0}.board-head p{color:var(--muted);margin:0}.board-group{margin-top:30px}.board-group h3{font-size:1.18rem;margin:0 0 14px}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.person strong{display:block;font-size:.95rem}.person span{color:var(--muted);font-size:.84rem}.mandate{text-align:center;color:#858d98;font-size:.82rem;margin-top:26px}
+    .projects{padding:48px 0}.projects-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.projects-copy{max-width:590px}.projects-copy h2{font-size:1.45rem;margin:0 0 5px}.projects-copy p{color:var(--muted);margin:0}.events{display:flex;align-items:center;gap:15px}.event-logo{width:116px;height:100px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px}
+    .contact{padding:42px 0;background:var(--dark);color:#fff}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact h2{font:800 1.35rem Manrope;margin:0 0 4px}.contact p{margin:0;color:#c5ccd6}.contact-actions{display:flex;flex-wrap:wrap;gap:10px}.contact-actions a{padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:.88rem}.contact-actions a:hover{background:rgba(255,255,255,.1)}footer{padding:18px 0;color:#7b8491;font-size:.82rem}.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.head{height:76px}.brand{width:230px}.social{padding:52px 0 58px}.social-grid,.timeline{grid-template-columns:1fr}.history,.board{padding:56px 0}.people{grid-template-columns:repeat(2,1fr)}.projects-inner,.contact-inner{align-items:flex-start;flex-direction:column}.event-logo{width:105px;height:92px}}
+    @media(max-width:450px){.wrap{width:calc(100% - 28px)}.brand{width:190px}.head-link{font-size:.75rem;padding:8px 11px}.section-intro h1{font-size:2.45rem}.card-top{padding:19px 17px 15px}.social-content{padding:0 17px 18px}.card-bottom{padding:0 17px 18px}.people{grid-template-columns:1fr}.post-preview img{height:260px}}
+  </style>
 </head>
 <body>
+  <div class="colorbar"></div>
+  <header><div class="wrap head">
+    <a class="brand" href="#inicio" aria-label="Jovem Interativo - início"><img src="assets/logo-jovem-interativo-horizontal.jpg" alt="Jovem Interativo"></a>
+    <a class="head-link" href="#redes">Acompanhe nossas redes ↗</a>
+  </div></header>
+  <main id="inicio">
+    <section class="social" id="redes">
+      <div class="wrap">
+        <div class="section-intro"><span class="eyebrow">Instagram + YouTube</span><h1>Fique por dentro.</h1><p>Publicações, registros, vídeos e momentos do Jovem Interativo. Escolha uma rede e acompanhe.</p></div>
+        <div class="social-grid">
+          <article class="social-card instagram">
+            <div class="card-top"><div class="platform"><span class="platform-icon" aria-hidden="true">◎</span><div><h2>Instagram</h2><small>@joveminterativo</small></div></div><a class="follow" href="https://instagram.com/joveminterativo" target="_blank" rel="noopener">Seguir ↗</a></div>
+            <div class="social-content" id="instagram-latest"><div class="empty-note"><div><strong>Última publicação</strong>Carregando publicação mais recente…</div></div></div>
+            <div class="card-bottom"><a class="btn btn-pink" href="https://instagram.com/joveminterativo" target="_blank" rel="noopener">Ver no Instagram ↗</a></div>
+          </article>
+          <article class="social-card youtube">
+            <div class="card-top"><div class="platform"><span class="platform-icon" aria-hidden="true">▶</span><div><h2>TV Jovem Interativo</h2><small>Canal oficial no YouTube</small></div></div><a class="follow" href="https://www.youtube.com/@TvJovemInterativo" target="_blank" rel="noopener">Inscrever-se ↗</a></div>
+            <div class="social-content" id="youtube-latest"><div class="empty-note"><div><strong>Último vídeo</strong>Carregando vídeo mais recente…</div></div></div>
+            <div class="card-bottom"><a class="btn btn-dark" href="https://www.youtube.com/@TvJovemInterativo" target="_blank" rel="noopener">Ver canal no YouTube ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<header>
-  <div class="wrap">
-    <p class="inst">PROFCOMP – Instituto Federal de Sergipe</p>
-    <h1>DNS: do nome ao endereço IP</h1>
-    <p><b>Disciplina:</b> Redes de Computadores</p>
-    <p><b>Professor:</b> Dr. José Aprígio Carneiro Neto</p>
-    <ul aria-label="Mestrandos">
-      <li>Andressa Rezende de Jesus</li>
-      <li>Clebson José dos Santos Silva</li>
-      <li>Deyvid Kenned Teixeira de Jesus</li>
-    </ul>
-  </div>
-</header>
+    <section class="history" id="historia"><div class="wrap">
+      <div class="history-head"><span class="eyebrow">Nossa trajetória</span><h2>Uma história construída em comunidade.</h2><p>Da interação entre jovens de diferentes igrejas ao desenvolvimento de projetos sociais, culturais e de comunicação.</p></div>
+      <div class="timeline">
+        <article class="milestone"><div class="year">2008</div><h3>Nasce o Portal Jovem Interativo</h3><p>O portal foi oficialmente lançado em 1º de maio de 2008, com a missão de unir e fortalecer a juventude cristã por meio da comunicação e da interatividade.</p></article>
+        <article class="milestone"><div class="year">2011</div><h3>Constituição da ASCJI</h3><p>A Associação Sócio-Cultural Jovem Interativo é constituída para ampliar e organizar iniciativas sociais, culturais e artísticas.</p></article>
+        <article class="milestone"><div class="year">2012</div><h3>Primeira edição do Canta Lagarto</h3><p>O evento teve sua primeira edição em 8 de dezembro de 2012, reunindo a comunidade em uma celebração de música, louvor e adoração.</p></article>
+      </div>
+    </div></section>
 
-<nav aria-label="Seções"><div class="wrap">
-  <a href="#o-que-e">O que é DNS</a>
-  <a href="#demo">Consulta ao vivo</a>
-  <a href="#como-funciona">Como funciona</a>
-  <a href="#registrobr">Registro.br</a>
-  <a href="#hospedagem">Hospedagem</a>
-  <a href="#resumo">Resumo</a>
-</div></nav>
+    <section class="board" id="diretoria"><div class="wrap">
+      <div class="board-head"><span class="eyebrow">Gestão institucional</span><h2>Diretoria da ASCJI</h2><p>Composição da associação para o mandato 2024–2029.</p></div>
+      <div class="board-group"><h3>Diretoria executiva</h3><div class="people">
+        <div class="person"><strong>Evenilson Batista dos Santos</strong><span>Presidente</span></div>
+        <div class="person"><strong>Edilson Martins dos Santos</strong><span>Vice-presidente</span></div>
+        <div class="person"><strong>Natan Teixeira de Jesus</strong><span>Diretor administrativo</span></div>
+        <div class="person"><strong>Jeane Cristina dos Santos</strong><span>Diretora financeira</span></div>
+        <div class="person"><strong>Michael Bruno Maciel Santos</strong><span>2º tesoureiro</span></div>
+        <div class="person"><strong>Roberto Rodrigues dos Santos</strong><span>Secretário-geral</span></div>
+      </div></div>
+      <div class="board-group"><h3>Conselho fiscal</h3><div class="people">
+        <div class="person"><strong>Fagner de Jesus Oliveira</strong><span>Conselho fiscal</span></div>
+        <div class="person"><strong>Carlos Vital Oliveira Souza</strong><span>Conselho fiscal</span></div>
+        <div class="person"><strong>Anderson Correia Santos</strong><span>Conselho fiscal</span></div>
+      </div></div>
+      <div class="board-group"><h3>Assessoria e coordenação</h3><div class="people">
+        <div class="person"><strong>Deyvid Kenned Teixeira de Jesus</strong><span>Assessor jurídico · Presidente de honra</span></div>
+        <div class="person"><strong>Ivna Ariane Bispo dos Santos</strong><span>Assessora de comunicação</span></div>
+        <div class="person"><strong>Samuel Silva</strong><span>Coordenador da Blitz a Favor da Vida</span></div>
+      </div></div>
+      <p class="mandate">Mandato: 08/07/2024 a 08/07/2029. Dados pessoais de identificação foram omitidos.</p>
+    </div></section>
 
-<main>
-<section id="o-que-e"><div class="wrap">
-  <h2>O que é DNS</h2>
-  <p class="lead">O DNS (<i>Domain Name System</i>) é a “lista telefônica” da internet: ele traduz nomes fáceis de lembrar, como <code>ifs.edu.br</code>, nos endereços IP que os computadores usam para se encontrar.</p>
-  <div class="grid">
-    <div class="box"><h3>Nomes em vez de números</h3><p>Lembrar <code>200.17.x.x</code> é difícil; lembrar um nome é simples.</p></div>
-    <div class="box"><h3>Sistema hierárquico</h3><p>Raiz (<code>.</code>) → TLD (<code>.br</code>) → domínio (<code>exemplo.com.br</code>).</p></div>
-    <div class="box"><h3>Distribuído</h3><p>Milhares de servidores dividem a base de dados, sem ponto único de falha.</p></div>
-    <div class="box"><h3>Usa cache</h3><p>As respostas ficam guardadas pelo tempo do TTL, o que acelera as próximas consultas.</p></div>
-    <div class="box"><h3>Porta 53</h3><p>Funciona principalmente sobre UDP (e TCP) na porta 53.</p></div>
-    <div class="box"><h3>Vários tipos de registro</h3><p>A, AAAA, CNAME, MX, NS, TXT… cada um responde a uma pergunta diferente.</p></div>
-  </div>
-</div></section>
+    <section class="projects"><div class="wrap projects-inner">
+      <div class="projects-copy"><h2>Projetos e iniciativas</h2><p>Conheça também duas ações realizadas pelo Jovem Interativo: Canta Lagarto e Blitz a Favor da Vida.</p></div>
+      <div class="events" aria-label="Logotipos de eventos realizados pelo Jovem Interativo"><img class="event-logo" src="assets/logo-canta-lagarto.png" alt="Logotipo Canta Lagarto"><img class="event-logo" src="assets/logo-blitz-vida.png" alt="Logotipo Blitz a Favor da Vida"></div>
+    </div></section>
 
-<section id="demo"><div class="wrap">
-  <h2>Consulta ao vivo: nome vira IP</h2>
-  <p>Digite um domínio (por exemplo, o domínio usado na apresentação) e veja o IP retornado pelo DNS neste momento.</p>
-  <div class="lookup">
-    <form id="f">
-      <label for="dom" style="position:absolute;left:-9999px">Domínio</label>
-      <input id="dom" value="ifs.edu.br" autocomplete="off" spellcheck="false" placeholder="seudominio.com.br">
-      <button type="submit">Consultar</button>
-    </form>
-    <div id="res" aria-live="polite"></div>
-    <p class="note">A consulta usa o DNS público da Cloudflare (DNS sobre HTTPS) e precisa de internet.</p>
-  </div>
-</div></section>
-
-<section id="como-funciona"><div class="wrap">
-  <h2>Como o navegador chega ao IP</h2>
-  <figure>
-    <svg viewBox="0 0 900 330" role="img" aria-label="Fluxo de resolução DNS: navegador, resolvedor, servidor raiz, servidor .br e servidor autoritativo">
-      <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#14213d"/></marker></defs>
-      <g font-family="system-ui,sans-serif" font-size="15" text-anchor="middle" fill="#14213d">
-        <rect x="10" y="125" width="150" height="70" fill="#14213d"/><text x="85" y="156" fill="#fff" font-weight="700">Navegador</text><text x="85" y="176" fill="#f59e0b">exemplo.com.br?</text>
-        <rect x="260" y="125" width="150" height="70" fill="#1d4ed8"/><text x="335" y="156" fill="#fff" font-weight="700">Resolvedor</text><text x="335" y="176" fill="#fff">(provedor / 8.8.8.8)</text>
-        <rect x="560" y="10" width="150" height="60" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="635" y="36" font-weight="700">Servidor raiz</text><text x="635" y="55">“.”</text>
-        <rect x="560" y="130" width="150" height="60" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="635" y="156" font-weight="700">Servidor .br</text><text x="635" y="175">TLD</text>
-        <rect x="560" y="250" width="150" height="60" fill="#f59e0b" stroke="#14213d" stroke-width="2"/><text x="635" y="276" font-weight="700">DNS autoritativo</text><text x="635" y="295">do domínio</text>
-        <g stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#a)">
-          <path d="M160 145 H256"/><path d="M410 140 L556 50"/><path d="M410 160 H556"/><path d="M410 180 L556 270"/>
-        </g>
-        <text x="210" y="135" font-size="13">1</text>
-        <text x="470" y="85" font-size="13">2 “quem cuida de .br?”</text>
-        <text x="480" y="152" font-size="13">3 “quem cuida de exemplo?”</text>
-        <text x="500" y="240" font-size="13">4 “qual o IP?”</text>
-        <path d="M256 185 H164" stroke="#14213d" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
-        <text x="210" y="210" font-size="13">5 IP</text>
-        <text x="85" y="260" font-size="14">6 O navegador conecta ao IP</text>
-      </g>
-    </svg>
-    <figcaption>O resolvedor pergunta de cima para baixo na hierarquia até o servidor que tem a resposta final.</figcaption>
-  </figure>
-  <ol class="steps">
-    <li>O navegador pede ao <b>resolvedor</b> o IP do nome digitado (antes, confere o cache local).</li>
-    <li>O resolvedor consulta a <b>raiz</b>, que indica os servidores do <code>.br</code>.</li>
-    <li>O servidor do <code>.br</code> indica os <b>servidores DNS do domínio</b>, cadastrados no Registro.br.</li>
-    <li>O servidor autoritativo responde com o registro <b>A</b> (IP).</li>
-    <li>O IP volta ao navegador, que abre a conexão com o servidor de hospedagem.</li>
-  </ol>
-</div></section>
-
-<section id="registrobr"><div class="wrap">
-  <h2>Configuração do DNS no Registro.br</h2>
-  <p>O Registro.br é o órgão que registra domínios <code>.br</code>. Nele definimos <b>quem responde</b> pelo domínio (servidores DNS) e, se usarmos o DNS dele, os registros da zona.</p>
-  <ol class="steps">
-    <li>Entrar em <a href="https://registro.br" target="_blank" rel="noopener">registro.br</a> e abrir o painel do domínio.</li>
-    <li>Em <b>DNS</b>, escolher <b>Alterar servidores DNS</b> e usar os servidores do próprio Registro.br (ou informar outros).</li>
-    <li>Abrir <b>Editar zona</b> e criar as entradas apontando para a hospedagem.</li>
-    <li>Salvar e aguardar a propagação (depende do TTL).</li>
-  </ol>
-  <figure>
-    <div class="shot"><b>Espaço para o print do painel do Registro.br</b><br>Salve a imagem em <code>img/registrobr.png</code> e troque este bloco por <code>&lt;img src="img/registrobr.png" alt="Painel do Registro.br"&gt;</code></div>
-  </figure>
-  <h3>Exemplo de zona (hospedagem no GitHub Pages)</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Tipo</th><th>Nome</th><th>Valor</th><th>O que faz</th></tr></thead>
-    <tbody>
-      <tr><td>A</td><td>@</td><td>185.199.108.153</td><td>Domínio raiz → servidor 1</td></tr>
-      <tr><td>A</td><td>@</td><td>185.199.109.153</td><td>Domínio raiz → servidor 2</td></tr>
-      <tr><td>A</td><td>@</td><td>185.199.110.153</td><td>Domínio raiz → servidor 3</td></tr>
-      <tr><td>A</td><td>@</td><td>185.199.111.153</td><td>Domínio raiz → servidor 4</td></tr>
-      <tr><td>CNAME</td><td>www</td><td>usuario.github.io</td><td>“www” é apelido de outro nome</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Troque <code>usuario</code> pelo seu usuário do GitHub. Confira os IPs atuais na documentação do GitHub Pages.</p>
-</div></section>
-
-<section id="hospedagem"><div class="wrap">
-  <h2>Configuração da hospedagem</h2>
-  <p>O DNS só diz <i>onde</i> o site está. A hospedagem precisa saber <i>qual nome</i> deve atender.</p>
-  <figure>
-    <svg viewBox="0 0 900 150" role="img" aria-label="Domínio no Registro.br aponta por DNS para o GitHub Pages, que entrega o site">
-      <g font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">
-        <rect x="10" y="40" width="230" height="70" fill="#14213d"/><text x="125" y="70" fill="#fff" font-weight="700">Registro.br</text><text x="125" y="92" fill="#f59e0b">zona DNS do domínio</text>
-        <rect x="335" y="40" width="230" height="70" fill="#1d4ed8"/><text x="450" y="70" fill="#fff" font-weight="700">Registro A / CNAME</text><text x="450" y="92" fill="#fff">nome → IP</text>
-        <rect x="660" y="40" width="230" height="70" fill="#f59e0b" stroke="#14213d" stroke-width="2"/><text x="775" y="70" fill="#14213d" font-weight="700">Hospedagem</text><text x="775" y="92" fill="#14213d">GitHub Pages</text>
-        <g stroke="#14213d" stroke-width="2" fill="#14213d"><path d="M240 75 H325"/><path d="M325 75 l-10 -6 v12z"/><path d="M565 75 H650"/><path d="M650 75 l-10 -6 v12z"/></g>
-      </g>
-    </svg>
-  </figure>
-  <ol class="steps">
-    <li>No repositório, abrir <b>Settings → Pages</b> e escolher a branch <code>main</code>, pasta raiz.</li>
-    <li>Em <b>Custom domain</b>, informar o domínio (ex.: <code>seudominio.com.br</code>) e salvar. O GitHub cria o arquivo <code>CNAME</code> no repositório.</li>
-    <li>Aguardar a verificação do DNS e marcar <b>Enforce HTTPS</b>.</li>
-    <li>Testar: o nome deve abrir a página, e a consulta acima deve mostrar os IPs do GitHub.</li>
-  </ol>
-</div></section>
-
-<section id="resumo"><div class="wrap">
-  <h2>Resumo</h2>
-  <div class="grid">
-    <div class="box"><h3>Registro.br</h3><p>Define quem responde pelo domínio e guarda a zona DNS.</p></div>
-    <div class="box"><h3>DNS</h3><p>Converte <code>nome</code> em <code>IP</code> consultando a hierarquia.</p></div>
-    <div class="box"><h3>Hospedagem</h3><p>Recebe a conexão no IP e entrega o site do domínio.</p></div>
-  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap">PROFCOMP – IFS · Redes de Computadores · Prof. Dr. José Aprígio Carneiro Neto</div></footer>
-
-<script>
-document.getElementById('f').addEventListener('submit', async function(e){
-  e.preventDefault();
-  var d = document.getElementById('dom').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
-  var out = document.getElementById('res');
-  if(!d){ out.innerHTML = '<span class="err">Digite um domínio.</span>'; return; }
-  out.textContent = 'Consultando ' + d + '…';
-  try{
-    var r = await fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(d) + '&type=A',
-      {headers:{'accept':'application/dns-json'}});
-    var j = await r.json();
-    var ans = (j.Answer||[]).filter(function(a){return a.type===1});
-    var box = document.createElement('div');
-    if(!ans.length){
-      var msg = document.createElement('span'); msg.className='err';
-      msg.textContent = 'Nenhum registro A encontrado para ' + d + '.';
-      box.appendChild(msg);
-    } else {
-      box.appendChild(document.createTextNode(d + ' → '));
-      ans.forEach(function(a){
-        var s = document.createElement('span'); s.className='ip'; s.textContent=a.data; box.appendChild(s);
-      });
-      var t = document.createElement('div'); t.className='note'; t.textContent = 'TTL: ' + ans[0].TTL + ' s';
-      box.appendChild(t);
+    <section class="contact" id="contato"><div class="wrap contact-inner">
+      <div><h2>Fale com o Jovem Interativo</h2><p>Lagarto, Sergipe · Comunicação e parcerias</p></div>
+      <div class="contact-actions"><a href="https://wa.me/5579998278948" target="_blank" rel="noopener">WhatsApp · (79) 99827-8948</a><a href="mailto:joveminterativo@msn.com">E-mail</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© <span id="year"></span> Jovem Interativo</span><span>Fé, juventude e comunicação.</span></div></footer>
+  <script>
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const dateLabel = value => { if(!value) return ''; const d = new Date(value); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}); };
+    async function loadLatest(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      try {
+        const response = await fetch('data/latest.json?cache=' + Date.now(), {cache:'no-store'});
+        if(!response.ok) throw new Error('feed indisponível');
+        const data = await response.json();
+        const ig = data.instagram;
+        const igBox = document.getElementById('instagram-latest');
+        if(ig && ig.permalink){
+          const image = ig.media_url || ig.thumbnail_url;
+          igBox.innerHTML = `<div class="post-preview">${image ? `<a href="${esc(ig.permalink)}" target="_blank" rel="noopener"><img src="${esc(image)}" alt="Publicação mais recente do Instagram" loading="lazy"></a>` : ''}<div class="post-copy"><p>${esc(ig.caption || 'Confira a publicação mais recente do Jovem Interativo no Instagram.')}</p><div class="post-meta">${esc(dateLabel(ig.timestamp))}</div></div></div>`;
+        } else { igBox.innerHTML = '<div class="empty-note"><div><strong>Instagram</strong>Configure a conexão segura com a API da Meta para exibir a publicação mais recente aqui.</div></div>'; }
+        const yt = data.youtube;
+        const ytBox = document.getElementById('youtube-latest');
+        if(yt && yt.videoId){
+          ytBox.innerHTML = `<div class="post-preview"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.videoId)}" title="${esc(yt.title || 'Último vídeo do Jovem Interativo')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><strong>${esc(yt.title || 'Vídeo mais recente')}</strong><small>${esc(dateLabel(yt.publishedAt))}</small></div></div>`;
+        } else { ytBox.innerHTML = '<div class="empty-note"><div><strong>YouTube</strong>Configure a chave da API do YouTube para exibir automaticamente o vídeo mais recente.</div></div>'; }
+      } catch(error) {
+        document.getElementById('instagram-latest').innerHTML = '<div class="empty-note"><div><strong>Última publicação</strong>O feed ainda não foi configurado. Acesse o perfil oficial pelo botão abaixo.</div></div>';
+        document.getElementById('youtube-latest').innerHTML = '<div class="empty-note"><div><strong>Último vídeo</strong>O feed ainda não foi configurado. Acesse o canal oficial pelo botão abaixo.</div></div>';
+      }
     }
-    out.textContent=''; out.appendChild(box);
-  }catch(err){
-    out.innerHTML = '<span class="err">Não foi possível consultar. Verifique a conexão.</span>';
-  }
-});
-</script>
+    loadLatest();
+  </script>
 </body>
 </html>
