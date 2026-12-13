@@ -179,7 +179,7 @@
     const draw = () => { stage.innerHTML = slide(list[i], i); n.textContent = (i + 1) + ' / ' + list.length; };
     const go = (d) => { i = (i + d + list.length) % list.length; draw(); };
     const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 3000); };
+    const start = () => { stop(); if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 5000); };
     root.querySelectorAll('.car-ctl button').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.d); start(); }));
     const box = $('.carousel', root);
     ['mouseenter', 'focusin'].forEach((e) => box.addEventListener(e, stop)); ['mouseleave', 'focusout'].forEach((e) => box.addEventListener(e, start));
