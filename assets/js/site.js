@@ -156,33 +156,29 @@
     }
     return `<div class="rd-card"><div class="rd-body"><h3>TV Jovem Interativo</h3><p>Vídeos, coberturas e ministrações no YouTube.</p><a class="btn btn--sm" href="${esc(cfg.youtube)}" target="_blank" rel="noopener">Abrir o canal</a></div></div>`;
   }
-  function churchSlides(chj, igj) {
-    const by = {}; (igj.igrejas || []).forEach((c) => { by[String(c.usuario).toLowerCase()] = c; });
-    const list = (chj.itens || []).filter((c) => user(c.usuario)).map((c) => {
-      const d = by[c.usuario.toLowerCase()] || {};
-      return { usuario: c.usuario, nome: c.nome || d.nome || '@' + c.usuario, posts: (d.posts || []).filter((p) => okImg(p.imagem) && okIg(p.permalink)) };
-    });
-    const out = [];
-    for (let r = 0; r < 2; r++) list.forEach((c) => { if (c.posts[r]) out.push(Object.assign({ nome: c.nome, usuario: c.usuario }, c.posts[r])); else if (r === 0) out.push({ nome: c.nome, usuario: c.usuario, perfil: true }); });
-    return out;
+  const STOP = new Set(['igreja', 'de', 'da', 'do', 'dos', 'das', 'e', 'em', 'a', 'o']);
+  const initials = (nome) => { const w = String(nome).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter((x) => x && !STOP.has(x.toLowerCase())); return ((w[0] || nome).charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase(); };
+  function churchList(chj) {
+    return (chj.itens || []).filter((c) => user(c.usuario)).map((c) => ({ usuario: c.usuario, nome: c.nome || '@' + c.usuario, endereco: c.endereco || '', foto: okImg(c.foto) ? c.foto : '' }));
   }
-  function churchCarousel(root, slides) {
+  function churchCarousel(root, list) {
     let i = 0, timer = null;
     const cols = ['var(--pink)', 'var(--green)', 'var(--blue)'];
-    const slide = (s, k) => {
-      const link = s.perfil ? 'https://instagram.com/' + s.usuario : s.permalink;
-      const media = s.perfil
-        ? `<a class="rd-img slide-profile" style="--c:${cols[k % 3]}" href="${esc(link)}" target="_blank" rel="noopener"><span>@${esc(s.usuario)}</span></a>`
-        : `<a class="rd-img" href="${esc(link)}" target="_blank" rel="noopener"><img src="${esc(s.imagem)}" alt="Post de ${esc(s.nome)}" loading="lazy"></a>`;
-      return `<div class="slide">${media}<div class="who">${esc(s.nome)}</div><div class="rd-body">${s.legenda ? `<p class="rd-cap">${esc(s.legenda)}</p>` : `<p class="rd-cap">Acompanhe esta igreja no Instagram.</p>`}<a class="btn btn--sm" href="${esc(link)}" target="_blank" rel="noopener">${s.perfil ? 'Ver o perfil @' + esc(s.usuario) : 'Ver no Instagram'}</a></div></div>`;
+    const slide = (c, k) => {
+      const q = encodeURIComponent([c.nome, c.endereco, 'Lagarto SE'].filter(Boolean).join(' '));
+      const av = c.foto ? `<span class="ch-av"><img src="${esc(c.foto)}" alt="" loading="lazy"></span>` : `<span class="ch-av ch-ini" style="--c:${cols[k % 3]}" aria-hidden="true">${esc(initials(c.nome))}</span>`;
+      return `<div class="slide">
+        <div class="ch-head">${av}<div><h3>${esc(c.nome)}</h3><p class="ch-end">${esc(c.endereco || 'Lagarto/SE')}</p></div></div>
+        <div class="ch-map"><iframe src="https://maps.google.com/maps?q=${q}&hl=pt-BR&z=16&output=embed" title="Mapa: ${esc(c.nome)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="rd-body ch-btns"><a class="btn btn--sm" href="https://instagram.com/${esc(c.usuario)}" target="_blank" rel="noopener">Instagram</a><a class="btn btn--sm btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Como chegar</a></div></div>`;
     };
-    root.innerHTML = `<div class="rd-card carousel" role="group" aria-roledescription="carrossel" aria-label="Posts das igrejas de Lagarto"><div class="car-stage"></div>
+    root.innerHTML = `<div class="rd-card carousel" role="group" aria-roledescription="carrossel" aria-label="Igrejas de Lagarto"><div class="car-stage"></div>
       <div class="car-ctl"><button type="button" data-d="-1" aria-label="Anterior">‹</button><span class="car-n" aria-live="off"></span><button type="button" data-d="1" aria-label="Próxima">›</button></div></div>`;
     const stage = $('.car-stage', root), n = $('.car-n', root);
-    const draw = () => { stage.innerHTML = slide(slides[i], i); n.textContent = (i + 1) + ' / ' + slides.length; };
-    const go = (d) => { i = (i + d + slides.length) % slides.length; draw(); };
-    const start = () => { stop(); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 7000); };
+    const draw = () => { stage.innerHTML = slide(list[i], i); n.textContent = (i + 1) + ' / ' + list.length; };
+    const go = (d) => { i = (i + d + list.length) % list.length; draw(); };
     const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { stop(); if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 9000); };
     root.querySelectorAll('.car-ctl button').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.d); start(); }));
     const box = $('.carousel', root);
     ['mouseenter', 'focusin'].forEach((e) => box.addEventListener(e, stop)); ['mouseleave', 'focusout'].forEach((e) => box.addEventListener(e, start));
@@ -193,9 +189,9 @@
     if (a) a.innerHTML = igCard(cfg, mj, igj);
     if (y) { y.innerHTML = ytCard(cfg, mj, ytj); armVideos(y); }
     if (c) {
-      const slides = churchSlides(chj, igj);
-      if (slides.length) churchCarousel(c, slides);
-      else c.innerHTML = `<div class="rd-card"><div class="rd-body"><h3>Igrejas de Lagarto</h3><p>Em breve, aqui vão aparecer as publicações das igrejas parceiras da nossa cidade.</p></div></div>`;
+      const list = churchList(chj);
+      if (list.length) churchCarousel(c, list);
+      else c.innerHTML = `<div class="rd-card"><div class="rd-body"><h3>Igrejas de Lagarto</h3><p>Em breve, aqui vai aparecer o guia das igrejas da nossa cidade.</p></div></div>`;
       c.insertAdjacentHTML('beforeend', `<p class="rede-note">Quer que a sua igreja apareça aqui? <a href="contato.html">Fale conosco</a>.</p>`);
     }
   }
