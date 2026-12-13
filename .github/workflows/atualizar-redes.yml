@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: '17 */6 * * *'     # a cada 6 horas
   workflow_dispatch:            # botão "Run workflow" na aba Actions
-  push:
-    paths: ['data/igrejas.json']  # ao salvar a lista de igrejas no painel
 
 permissions:
   contents: write
