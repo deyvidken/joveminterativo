@@ -4,7 +4,6 @@
 YouTube  : não precisa de chave. Descobre o ID do canal pelo @ e lê o feed RSS público.
 Instagram: usa a API oficial da Meta (Graph API). Precisa dos segredos IG_USER_ID e IG_TOKEN.
            - post mais recente da própria conta  -> /{id}/media
-           - último post das igrejas             -> business_discovery (só perfis comerciais/de criador)
 As imagens são baixadas para assets/ig/ (os links da Meta expiram em poucos dias).
 Se algo falhar, o dado anterior é mantido."""
 import os, re, json, hashlib, sys, urllib.request, urllib.parse, urllib.error
@@ -92,7 +91,7 @@ def graph(path, params):
             msg = 'sem detalhes'
         raise GraphError('HTTP %s: %s' % (e.code, msg))
 
-def instagram(cfg, igrejas):
+def instagram(cfg):
     global GRAPH
     uid, token = os.environ.get('IG_USER_ID', '').strip(), os.environ.get('IG_TOKEN', '').strip()
     if token.startswith('IG'):
@@ -104,7 +103,7 @@ def instagram(cfg, igrejas):
         return
     old = load('data/instagram.json', {'proprio': None, 'igrejas': []})
     campos = 'caption,media_type,media_url,thumbnail_url,permalink,timestamp'
-    novo = {'atualizado': agora(), 'proprio': old.get('proprio'), 'igrejas': []}
+    novo = {'atualizado': agora(), 'proprio': old.get('proprio'), 'igrejas': []}   # 'igrejas' não é mais usado
     try:
         r = graph('/%s/media' % uid, {'fields': campos, 'limit': 1, 'access_token': token})
         p = post_from(r['data'][0]) if r.get('data') else None
@@ -114,34 +113,9 @@ def instagram(cfg, igrejas):
         print('Instagram próprio OK' if p else 'Instagram próprio: nenhuma mídia retornada')
     except Exception as e:
         print('Instagram próprio: FALHOU, mantendo anterior ->', e)
-    antigos = {c['usuario'].lower(): c for c in old.get('igrejas', [])}
-    for ch in igrejas.get('itens', []):
-        u = ch.get('usuario', '')
-        if not re.fullmatch(r'[\w.]{1,30}', u):
-            continue
-        entrada = {'usuario': u, 'nome': ch.get('nome', ''), 'status': 'ok', 'posts': []}
-        try:
-            campo = 'business_discovery.username(%s){username,name,media.limit(3){%s}}' % (u, campos)
-            r = graph('/%s' % uid, {'fields': campo, 'access_token': token})
-            midias = ((r.get('business_discovery') or {}).get('media') or {}).get('data', [])
-            entrada['posts'] = [p for p in (post_from(m) for m in midias[:2]) if p]
-            if not entrada['posts']:
-                entrada['status'] = 'sem_posts'
-            print('Igreja @%s: %d post(s)' % (u, len(entrada['posts'])))
-        except GraphError as e:
-            entrada['status'] = 'nao_acessivel'
-            if u.lower() in antigos and antigos[u.lower()].get('posts'):
-                entrada['posts'] = antigos[u.lower()]['posts']  # mantém o último post bom
-            print('Igreja @%s: a Meta recusou ->' % u, e)
-        except Exception as e:
-            entrada['status'] = 'erro'
-            if u.lower() in antigos:
-                entrada['posts'] = antigos[u.lower()].get('posts', [])
-            print('Igreja @%s: erro ->' % u, e)
-        novo['igrejas'].append(entrada)
     save('data/instagram.json', novo)
     # remove imagens que não são mais usadas
-    usadas = {os.path.basename(p['imagem']) for p in ([novo['proprio']] if novo['proprio'] else []) + [x for c in novo['igrejas'] for x in c['posts']]}
+    usadas = {os.path.basename(novo['proprio']['imagem'])} if novo['proprio'] else set()
     pasta = os.path.join(ROOT, 'assets', 'ig')
     if os.path.isdir(pasta):
         for f in os.listdir(pasta):
@@ -149,6 +123,6 @@ def instagram(cfg, igrejas):
                 os.remove(os.path.join(pasta, f))
 
 if __name__ == '__main__':
-    cfg, midia, igrejas = load('data/config.json', {}), load('data/midia.json', {}), load('data/igrejas.json', {'itens': []})
+    cfg, midia = load('data/config.json', {}), load('data/midia.json', {})
     youtube(cfg, midia)
-    instagram(cfg, igrejas)
+    instagram(cfg)
