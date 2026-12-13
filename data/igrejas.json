@@ -1,3 +1,76 @@
 {
- "itens": []
+ "itens": [
+  {
+   "usuario": "igrejabetellagarto",
+   "nome": "Igreja Batista Betel"
+  },
+  {
+   "usuario": "ieadlagarto",
+   "nome": "Assembleia de Deus"
+  },
+  {
+   "usuario": "luzchurchoficial",
+   "nome": "Luz para as Nações"
+  },
+  {
+   "usuario": "adperus.lagarto",
+   "nome": "Assembleia de Deus Perus"
+  },
+  {
+   "usuario": "verbodavidalagarto",
+   "nome": "Verbo da Vida"
+  },
+  {
+   "usuario": "piblagarto",
+   "nome": "Primeira Batista"
+  },
+  {
+   "usuario": "quadrangularlagarto",
+   "nome": "Quadrangular"
+  },
+  {
+   "usuario": "primitivaofc",
+   "nome": "Primitiva"
+  },
+  {
+   "usuario": "comsemear",
+   "nome": "Comunidade Semear"
+  },
+  {
+   "usuario": "siblagarto",
+   "nome": "Segunda Batista"
+  },
+  {
+   "usuario": "msfb_lagarto",
+   "nome": "Santuário da Fé"
+  },
+  {
+   "usuario": "ipblagarto",
+   "nome": "Presbiteriana"
+  },
+  {
+   "usuario": "batistarenovada.lag",
+   "nome": "Batista Renovada"
+  },
+  {
+   "usuario": "igreja_c.o.p.a",
+   "nome": "Casa de Oração Pedra Angular"
+  },
+  {
+   "usuario": "ibbmatinha",
+   "nome": "Batista Betel Matinha"
+  },
+  {
+   "usuario": "iebelagarto",
+   "nome": "@Batista Emanuel"
+  },
+  {
+   "usuario": "iigdlagarto",
+   "nome": "Internacional da Graça"
+  },
+  {
+   "usuario": "iorlagarto",
+   "nome": "Obra da Restauração"
+  }
+ ]
 }
