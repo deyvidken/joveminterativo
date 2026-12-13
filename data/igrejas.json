@@ -8,71 +8,105 @@
   },
   {
    "usuario": "ieadlagarto",
-   "nome": "Assembleia de Deus"
+   "nome": "Assembleia de Deus",
+   "endereco": "Av. Nossa Sra. da Piedade, 148-280 - Centro - Lagarto",
+   "foto": "assets/uploads/2026/12/assembleia-de-deus-xuqkg.jpg"
   },
   {
    "usuario": "luzchurchoficial",
-   "nome": "Luz para as Nações"
+   "nome": "Luz para as Nações",
+   "endereco": "Av. José Loiola da Silva, 530 — Bairro Loiola, Lagarto/SE",
+   "foto": "assets/uploads/2026/12/luz-para-as-nacoes-scs7w.jpg"
   },
   {
    "usuario": "adperus.lagarto",
-   "nome": "Assembleia de Deus Perus"
+   "nome": "Assembleia de Deus Perus",
+   "endereco": "R. de Laranjeiras, 343 - Sílvio Romero, Lagarto - SE, 49400-000",
+   "foto": "assets/uploads/2026/12/assembleia-de-deus-perus-s9clc.jpg"
   },
   {
    "usuario": "verbodavidalagarto",
-   "nome": "Verbo da Vida"
+   "nome": "Verbo da Vida",
+   "endereco": "Av. Contorno BR, 739 (ou 747), Centro, Lagarto - SE, CEP 49400-000",
+   "foto": "assets/uploads/2026/12/verbo-da-vida-jvao5.jpg"
   },
   {
    "usuario": "piblagarto",
-   "nome": "Primeira Batista"
+   "nome": "Primeira Batista",
+   "endereco": "Rua Manoel de Paula Menezes Lima, 416 - Centro, Lagarto - SE, 49400-000",
+   "foto": "assets/uploads/2026/12/primeira-batista-2n7ed.jpg"
   },
   {
    "usuario": "quadrangularlagarto",
-   "nome": "Quadrangular"
+   "nome": "Quadrangular",
+   "endereco": "Rua João Corrêa de Souza, 68 - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/quadrangular-dgvu4.jpg"
   },
   {
    "usuario": "primitivaofc",
-   "nome": "Primitiva"
+   "nome": "Primitiva",
+   "endereco": "Av. Nossa Senhora da Piedade, 524, bairro Sílvio Romero - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/primitiva-8m6n8.jpg"
   },
   {
    "usuario": "comsemear",
-   "nome": "Comunidade Semear"
+   "nome": "Comunidade Semear",
+   "endereco": "Rua F, Bairro São José, Lagarto/SE",
+   "foto": "assets/uploads/2026/12/comunidade-semear-j37ao.jpg"
   },
   {
    "usuario": "siblagarto",
-   "nome": "Segunda Batista"
+   "nome": "Segunda Batista",
+   "endereco": "Rua Joaquim Prata, 193 – Novo Horizonte - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/segunda-batista-48iym.jpg"
   },
   {
    "usuario": "msfb_lagarto",
-   "nome": "Santuário da Fé"
+   "nome": "Santuário da Fé",
+   "endereco": "Av. Nossa Sra. da Piedade, 1263 - Ademar de Carvalho, Lagarto - SE, 49400-000",
+   "foto": "assets/uploads/2026/12/santuario-da-fe-pn656.jpg"
   },
   {
    "usuario": "ipblagarto",
-   "nome": "Presbiteriana"
+   "nome": "Presbiteriana",
+   "endereco": "Rua Floriano Peixoto, 50 (Centro) - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/presbiteriana-gen1a.jpg"
   },
   {
    "usuario": "batistarenovada.lag",
-   "nome": "Batista Renovada"
+   "nome": "Batista Renovada",
+   "endereco": "Av. Sen. Francisco Leite Neto, 852 - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/batista-renovada-gcdbi.jpg"
   },
   {
    "usuario": "igreja_c.o.p.a",
-   "nome": "Casa de Oração Pedra Angular"
+   "nome": "Casa de Oração Pedra Angular",
+   "endereco": "Rua José Simões de Carvalho, 124 — Centro, Lagarto - SE, CEP 49400-095",
+   "foto": "assets/uploads/2026/12/casa-de-oracao-pedra-angular-mv9kp.jpg"
   },
   {
    "usuario": "ibbmatinha",
-   "nome": "Batista Betel Matinha"
+   "nome": "Batista Betel Matinha",
+   "endereco": "Av Tancredo Neves, 61 - Bairro Matinha em Lagarto/SE",
+   "foto": "assets/uploads/2026/12/batista-betel-matinha-00rqp.jpg"
   },
   {
    "usuario": "iebelagarto",
-   "nome": "@Batista Emanuel"
+   "nome": "@Batista Emanuel",
+   "endereco": "R. Bacharel Divaldo Santos Andrade, 1901 - Sílvio Romero, Lagarto - SE, 49400-000",
+   "foto": "assets/uploads/2026/12/batista-emanuel-2ro3a.jpg"
   },
   {
    "usuario": "iigdlagarto",
-   "nome": "Internacional da Graça"
+   "nome": "Internacional da Graça",
+   "endereco": "Av. Nossa Sra. da Piedade, 66 – Centro (CEP 49400-000) - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/internacional-da-graca-wt17q.jpg"
   },
   {
    "usuario": "iorlagarto",
-   "nome": "Obra da Restauração"
+   "nome": "Obra da Restauração",
+   "endereco": "R. Treze, 105 - Ademar de Carvalho, Lagarto - SE, 49400-000",
+   "foto": "assets/uploads/2026/12/obra-da-restauracao-0a7gj.jpg"
   }
  ]
 }
