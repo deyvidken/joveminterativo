@@ -12,7 +12,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GRAPH = 'https://graph.facebook.com/v21.0'
+GRAPH_FB = 'https://graph.facebook.com/v21.0'
+GRAPH_IG = 'https://graph.instagram.com/v21.0'   # tokens gerados em "API do Instagram com login do Instagram" (começam com IG)
+GRAPH = GRAPH_FB
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9', 'Cookie': 'CONSENT=YES+1; SOCS=CAI'}
 
 def http_get(url, headers=None):
@@ -91,7 +93,12 @@ def graph(path, params):
         raise GraphError('HTTP %s: %s' % (e.code, msg))
 
 def instagram(cfg, igrejas):
+    global GRAPH
     uid, token = os.environ.get('IG_USER_ID', '').strip(), os.environ.get('IG_TOKEN', '').strip()
+    if token.startswith('IG'):
+        GRAPH = GRAPH_IG          # token do login do Instagram: o ID é opcional, usamos "me"
+        uid = uid or 'me'
+        print('Instagram: usando graph.instagram.com (token do login do Instagram)')
     if not (uid and token):
         print('Instagram: segredos IG_USER_ID/IG_TOKEN ausentes, pulando.')
         return
