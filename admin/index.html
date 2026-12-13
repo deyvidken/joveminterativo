@@ -133,14 +133,17 @@
     <div class="pane" id="pane-igrejas" hidden>
       <form id="ig-form" class="editor">
         <h2>Igrejas de Lagarto na página inicial</h2>
-        <p>Digite o @ do Instagram da igreja. O site mostra o último post de cada perfil num carrossel que passa sozinho. A coleta roda automaticamente a cada 6 horas e logo depois que você salvar esta lista.</p>
-        <div class="ig-add">
-          <input id="ig-user" placeholder="@igrejaexemplo" aria-label="@ do Instagram" spellcheck="false" autocapitalize="off">
-          <input id="ig-nome" placeholder="Nome da igreja (opcional)" aria-label="Nome da igreja">
-          <button type="button" class="btn" id="ig-add">Adicionar</button>
+        <p>Cada igreja vira um cartão no carrossel, com mapa, botão do Instagram e botão “Como chegar”. Você preenche uma vez só.</p>
+        <div class="ig-fields">
+          <label>@ do Instagram <input id="ig-user" placeholder="@igrejaexemplo" spellcheck="false" autocapitalize="off"></label>
+          <label>Nome da igreja <input id="ig-nome" placeholder="Igreja Batista Betel"></label>
+          <label>Endereço <small>opcional. Ajuda o mapa a achar a igreja.</small><input id="ig-end" placeholder="Rua Exemplo, 100, Centro"></label>
+          <div class="field"><span class="lbl">Foto ou logo <small>opcional, uma vez só</small></span>
+            <div class="cover-box"><img id="ig-foto-prev" alt="" hidden><div><input type="file" id="ig-foto" accept="image/*"><button type="button" class="btn btn--sm btn--ghost" id="ig-foto-rm" hidden>Remover foto</button></div></div></div>
         </div>
+        <div class="actions"><button type="button" class="btn" id="ig-add">Adicionar</button><button type="button" class="btn btn--ghost" id="ig-cancel" hidden>Cancelar edição</button></div>
+        <h3 style="margin-top:2rem">Igrejas cadastradas</h3>
         <div id="ig-rows" class="rows"></div>
-        <p class="hint">Perfis <strong>comerciais ou de criador</strong> mostram o último post. Perfis pessoais aparecem no carrossel como cartão com o link do perfil.</p>
         <div class="actions"><button class="btn" type="submit" id="ig-save">Salvar e publicar</button></div>
         <p class="msg" id="ig-msg" role="status"></p>
       </form>

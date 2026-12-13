@@ -80,7 +80,7 @@
   }
   const rand = () => Math.random().toString(36).slice(2, 7);
   function newImagePath(slug) { const d = new Date(); return 'assets/uploads/' + d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + slug + '-' + rand() + '.jpg'; }
-  async function stageImage(file, slug) { const dataUrl = await toJpeg(file); const path = newImagePath(slug); pending.set(path, dataUrl.split(',')[1]); return { path, dataUrl }; }
+  async function stageImage(file, slug, max) { const dataUrl = await toJpeg(file, max); const path = newImagePath(slug); pending.set(path, dataUrl.split(',')[1]); return { path, dataUrl }; }
 
   /* ---------- limpeza do HTML do editor ---------- */
   const OK = new Set(['P', 'BR', 'STRONG', 'EM', 'U', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'IMG', 'IFRAME']);
@@ -142,7 +142,6 @@
   async function loadAll() {
     const [n, e, m, ch, ig] = await Promise.all([readJSON('data/noticias.json', { itens: [] }), readJSON('data/eventos.json', { itens: [] }), readJSON('data/midia.json', {}), readJSON('data/igrejas.json', { itens: [] }), readJSON('data/instagram.json', {})]);
     store.news = n.itens || []; store.events = e.itens || []; store.media = m || {}; store.igrejas = ch.itens || [];
-    store.igStatus = {}; (ig.igrejas || []).forEach((c) => { store.igStatus[String(c.usuario).toLowerCase()] = c; });
     renderNews(); renderEvents(); fillMedia(); renderIgrejas();
   }
 
@@ -286,27 +285,34 @@
   }
 
   /* ---------- IGREJAS ---------- */
+  let igEdit = -1, igFoto = null, igFotoRemoved = false;
   function renderIgrejas() {
-    $('#ig-rows').innerHTML = store.igrejas.map((c, i) => {
-      const st = store.igStatus[c.usuario.toLowerCase()];
-      const badge = !st ? '<span class="badge">Aguardando coleta</span>' : (st.posts && st.posts.length ? '<span class="badge new">Último post coletado</span>' : '<span class="badge off">Perfil sem acesso a posts</span>');
-      return `<div class="ig-row"><span class="t">@${esc(c.usuario)}<small>${esc(c.nome || 'sem nome informado')}</small></span>${badge}<button type="button" data-i="${i}" aria-label="Remover @${esc(c.usuario)}">Remover</button></div>`;
-    }).join('') || '<p style="padding:1.2rem">Nenhuma igreja cadastrada ainda.</p>';
+    $('#ig-rows').innerHTML = store.igrejas.map((c, i) => `<div class="ig-row">${c.foto ? `<img class="ig-av" src="../${esc(c.foto)}" alt="">` : `<span class="ig-av">${esc((c.nome || c.usuario).charAt(0).toUpperCase())}</span>`}<span class="t">${esc(c.nome || '@' + c.usuario)}<small>@${esc(c.usuario)}${c.endereco ? ' — ' + esc(c.endereco) : ''}</small></span><button type="button" class="ed" data-ed="${i}">Editar</button><button type="button" data-i="${i}" aria-label="Remover ${esc(c.nome || c.usuario)}">Remover</button></div>`).join('') || '<p style="padding:1.2rem">Nenhuma igreja cadastrada ainda.</p>';
   }
+  function setIgFoto(src) { const im = $('#ig-foto-prev'); im.hidden = !src; if (src) im.src = src; $('#ig-foto-rm').hidden = !src; }
+  function resetIgForm() { igEdit = -1; igFoto = null; igFotoRemoved = false; ['#ig-user', '#ig-nome', '#ig-end'].forEach((x) => ($(x).value = '')); $('#ig-foto').value = ''; setIgFoto(''); $('#ig-add').textContent = 'Adicionar'; $('#ig-cancel').hidden = true; }
   function addIgreja() {
     const raw = $('#ig-user').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, '');
     const msg = $('#ig-msg');
     if (!/^[A-Za-z0-9._]{1,30}$/.test(raw)) { setMsg(msg, 'Digite um @ válido, por exemplo @igrejaexemplo.', 'err'); return; }
-    if (store.igrejas.some((c) => c.usuario.toLowerCase() === raw.toLowerCase())) { setMsg(msg, '@' + raw + ' já está na lista.', 'err'); return; }
-    store.igrejas.push({ usuario: raw, nome: $('#ig-nome').value.trim() });
-    $('#ig-user').value = ''; $('#ig-nome').value = ''; setMsg(msg, 'Adicionada. Clique em “Salvar e publicar” para valer no site.'); renderIgrejas();
+    if (store.igrejas.some((c, i) => i !== igEdit && c.usuario.toLowerCase() === raw.toLowerCase())) { setMsg(msg, '@' + raw + ' já está na lista.', 'err'); return; }
+    const nome = $('#ig-nome').value.trim(); if (!nome) { setMsg(msg, 'Digite o nome da igreja.', 'err'); return; }
+    const old = igEdit >= 0 ? store.igrejas[igEdit] : {};
+    let foto = old.foto || ''; if (igFoto) foto = igFoto.path; if (igFotoRemoved) foto = '';
+    const item = { usuario: raw, nome, endereco: $('#ig-end').value.trim(), foto };
+    if (igEdit >= 0) store.igrejas[igEdit] = item; else store.igrejas.push(item);
+    resetIgForm(); setMsg(msg, 'Pronto. Clique em “Salvar e publicar” para valer no site.'); renderIgrejas();
   }
   async function saveIgrejas(ev) {
     ev.preventDefault();
     const msg = $('#ig-msg'), btn = $('#ig-save'); btn.disabled = true; setMsg(msg, 'Publicando…');
     try {
-      await commit('Atualizar igrejas do carrossel', [{ path: 'data/igrejas.json', text: JSON.stringify({ itens: store.igrejas }, null, 1) + '\n' }]);
-      setMsg(msg, 'Publicado! Os posts novos aparecem em alguns minutos (a coleta roda sozinha).', 'ok'); toast('Publicado!', 'ok');
+      const files = [];
+      store.igrejas.forEach((c) => { if (c.foto && pending.has(c.foto)) files.push({ path: c.foto, b64: pending.get(c.foto) }); });
+      files.push({ path: 'data/igrejas.json', text: JSON.stringify({ itens: store.igrejas }, null, 1) + '\n' });
+      await commit('Atualizar igrejas do carrossel', files);
+      files.forEach((f) => pending.delete(f.path));
+      setMsg(msg, 'Publicado! O site atualiza em 1 a 2 minutos.', 'ok'); toast('Publicado!', 'ok');
     } catch (e) { setMsg(msg, e.message, 'err'); } finally { btn.disabled = false; }
   }
 
@@ -369,8 +375,15 @@
     $('#e-img-rm').addEventListener('click', () => { store.evImg = null; store.evImgRemoved = true; $('#e-img').value = ''; setEvImg(''); });
     $('#media-form').addEventListener('submit', saveMedia);
     $('#ig-add').addEventListener('click', addIgreja);
+    $('#ig-cancel').addEventListener('click', resetIgForm);
     $('#ig-user').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addIgreja(); } });
-    $('#ig-rows').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) { store.igrejas.splice(+b.dataset.i, 1); renderIgrejas(); setMsg($('#ig-msg'), 'Removida. Clique em “Salvar e publicar” para valer no site.'); } });
+    $('#ig-foto').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; try { igFoto = await stageImage(f, slugify($('#ig-nome').value || $('#ig-user').value) || 'igreja', 600); igFotoRemoved = false; setIgFoto(igFoto.dataUrl); } catch (err) { toast(err.message, 'err'); } });
+    $('#ig-foto-rm').addEventListener('click', () => { igFoto = null; igFotoRemoved = true; $('#ig-foto').value = ''; setIgFoto(''); });
+    $('#ig-rows').addEventListener('click', (e) => {
+      const ed = e.target.closest('button[data-ed]'), rm = e.target.closest('button[data-i]');
+      if (ed) { const c = store.igrejas[+ed.dataset.ed]; igEdit = +ed.dataset.ed; igFoto = null; igFotoRemoved = false; $('#ig-user').value = '@' + c.usuario; $('#ig-nome').value = c.nome || ''; $('#ig-end').value = c.endereco || ''; setIgFoto(c.foto ? '../' + c.foto : ''); $('#ig-add').textContent = 'Atualizar'; $('#ig-cancel').hidden = false; $('#ig-user').scrollIntoView({ block: 'center' }); }
+      if (rm) { store.igrejas.splice(+rm.dataset.i, 1); renderIgrejas(); setMsg($('#ig-msg'), 'Removida. Clique em “Salvar e publicar” para valer no site.'); }
+    });
     $('#ig-form').addEventListener('submit', saveIgrejas);
 
     if (saved && saved.token) { $('#login').hidden = false; enter(saved, !!localStorage.getItem('ji_admin')).catch((err) => { $('#login').hidden = false; $('#app').hidden = true; setMsg($('#login-msg'), err.message, 'err'); }); }

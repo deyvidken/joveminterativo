@@ -57,3 +57,7 @@ details { margin-bottom: 1rem; } summary { cursor: pointer; font-weight: 600; ma
 .ig-row button:hover { background: #b3261e; color: #fff; border-color: #b3261e; }
 .hint { color: var(--ink-3); font-size: .95rem; }
 @media (max-width: 640px) { .ig-add { grid-template-columns: 1fr; } }
+
+.ig-fields { display: grid; gap: .2rem; max-width: 560px; }
+.ig-av { width: 48px; height: 48px; object-fit: cover; background: var(--mist); flex: none; display: grid; place-items: center; font-weight: 700; color: var(--ink-3); }
+.ig-row button.ed:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
