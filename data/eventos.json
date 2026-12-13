@@ -1,6 +1,18 @@
 {
  "itens": [
   {
+   "id": "natal-iluminado-2026",
+   "imagem": "assets/uploads/2026/12/natal-iluminado-599sk.jpg",
+   "titulo": "Natal Iluminado",
+   "data": "2026-12-22",
+   "fim": "2026-12-22",
+   "hora": "19h00",
+   "local": "Praça do Rosário, Lagarto/SE",
+   "descricao": "Participação: Pr. Adryan e Banda",
+   "link": "",
+   "publicado": true
+  },
+  {
    "id": "canta-lagarto-2012",
    "titulo": "1ª edição do Canta Lagarto",
    "data": "2012-12-08",
