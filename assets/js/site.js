@@ -166,7 +166,8 @@
     const cols = ['var(--pink)', 'var(--green)', 'var(--blue)'];
     const slide = (c, k) => {
       const q = encodeURIComponent([c.nome, c.endereco, 'Lagarto SE'].filter(Boolean).join(' '));
-      const av = c.foto ? `<span class="ch-av"><img src="${esc(c.foto)}" alt="" loading="lazy"></span>` : `<span class="ch-av ch-ini" style="--c:${cols[k % 3]}" aria-hidden="true">${esc(initials(c.nome))}</span>`;
+      const ini = esc(initials(c.nome));
+      const av = c.foto ? `<span class="ch-av" style="--c:${cols[k % 3]}"><img src="${esc(c.foto)}" alt="" onerror="var p=this.parentNode;p.className='ch-av ch-ini';p.textContent='${ini}'"></span>` : `<span class="ch-av ch-ini" style="--c:${cols[k % 3]}" aria-hidden="true">${ini}</span>`;
       return `<div class="slide">
         <div class="ch-head">${av}<div><h3>${esc(c.nome)}</h3><p class="ch-end">${esc(c.endereco || 'Lagarto/SE')}</p></div></div>
         <div class="ch-map"><iframe src="https://maps.google.com/maps?q=${q}&hl=pt-BR&z=16&output=embed" title="Mapa: ${esc(c.nome)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -178,7 +179,7 @@
     const draw = () => { stage.innerHTML = slide(list[i], i); n.textContent = (i + 1) + ' / ' + list.length; };
     const go = (d) => { i = (i + d + list.length) % list.length; draw(); };
     const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 9000); };
+    const start = () => { stop(); if (list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 3000); };
     root.querySelectorAll('.car-ctl button').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.d); start(); }));
     const box = $('.carousel', root);
     ['mouseenter', 'focusin'].forEach((e) => box.addEventListener(e, stop)); ['mouseleave', 'focusout'].forEach((e) => box.addEventListener(e, start));
