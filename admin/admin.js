@@ -10,6 +10,7 @@
   let S = null; // { repo, branch, base, token }
   const store = { news: [], events: [], media: {}, igrejas: [], igStatus: {}, cur: null };
   const pending = new Map(); // caminho -> base64 (imagens aguardando publicação)
+  const previews = new Map(); // caminho -> data URL, para mostrar a miniatura antes de o site publicar
 
   /* ---------- toast / mensagens ---------- */
   let tt;
@@ -80,7 +81,7 @@
   }
   const rand = () => Math.random().toString(36).slice(2, 7);
   function newImagePath(slug) { const d = new Date(); return 'assets/uploads/' + d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + slug + '-' + rand() + '.jpg'; }
-  async function stageImage(file, slug, max) { const dataUrl = await toJpeg(file, max); const path = newImagePath(slug); pending.set(path, dataUrl.split(',')[1]); return { path, dataUrl }; }
+  async function stageImage(file, slug, max) { const dataUrl = await toJpeg(file, max); const path = newImagePath(slug); pending.set(path, dataUrl.split(',')[1]); previews.set(path, dataUrl); return { path, dataUrl }; }
 
   /* ---------- limpeza do HTML do editor ---------- */
   const OK = new Set(['P', 'BR', 'STRONG', 'EM', 'U', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'IMG', 'IFRAME']);
@@ -287,7 +288,7 @@
   /* ---------- IGREJAS ---------- */
   let igEdit = -1, igFoto = null, igFotoRemoved = false;
   function renderIgrejas() {
-    $('#ig-rows').innerHTML = store.igrejas.map((c, i) => `<div class="ig-row">${c.foto ? `<img class="ig-av" src="../${esc(c.foto)}" alt="">` : `<span class="ig-av">${esc((c.nome || c.usuario).charAt(0).toUpperCase())}</span>`}<span class="t">${esc(c.nome || '@' + c.usuario)}<small>@${esc(c.usuario)}${c.endereco ? ' — ' + esc(c.endereco) : ''}</small></span><button type="button" class="ed" data-ed="${i}">Editar</button><button type="button" data-i="${i}" aria-label="Remover ${esc(c.nome || c.usuario)}">Remover</button></div>`).join('') || '<p style="padding:1.2rem">Nenhuma igreja cadastrada ainda.</p>';
+    $('#ig-rows').innerHTML = store.igrejas.map((c, i) => `<div class="ig-row">${c.foto ? `<img class="ig-av" src="${esc(previews.get(c.foto) || '../' + c.foto)}" alt="" data-ini="${esc((c.nome || c.usuario).charAt(0).toUpperCase())}">` : `<span class="ig-av">${esc((c.nome || c.usuario).charAt(0).toUpperCase())}</span>`}<span class="t">${esc(c.nome || '@' + c.usuario)}<small>@${esc(c.usuario)}${c.endereco ? ' — ' + esc(c.endereco) : ''}</small></span><button type="button" class="ed" data-ed="${i}">Editar</button><button type="button" data-i="${i}" aria-label="Remover ${esc(c.nome || c.usuario)}">Remover</button></div>`).join('') || '<p style="padding:1.2rem">Nenhuma igreja cadastrada ainda.</p>';
   }
   function setIgFoto(src) { const im = $('#ig-foto-prev'); im.hidden = !src; if (src) im.src = src; $('#ig-foto-rm').hidden = !src; }
   function resetIgForm() { igEdit = -1; igFoto = null; igFotoRemoved = false; ['#ig-user', '#ig-nome', '#ig-end'].forEach((x) => ($(x).value = '')); $('#ig-foto').value = ''; setIgFoto(''); $('#ig-add').textContent = 'Adicionar'; $('#ig-cancel').hidden = true; }
@@ -340,6 +341,7 @@
   }
 
   /* ---------- ligações ---------- */
+  document.addEventListener('error', (e) => { const im = e.target; if (im && im.tagName === 'IMG' && im.classList.contains('ig-av')) { const sp = document.createElement('span'); sp.className = 'ig-av'; sp.textContent = im.dataset.ini || '?'; im.replaceWith(sp); } }, true);
   function init() {
     document.execCommand('defaultParagraphSeparator', false, 'p');
     const saved = loadSaved(); let last = {}; try { last = JSON.parse(localStorage.getItem('ji_admin_repo') || '{}'); } catch (e) { /* ignora */ }
@@ -381,7 +383,7 @@
     $('#ig-foto-rm').addEventListener('click', () => { igFoto = null; igFotoRemoved = true; $('#ig-foto').value = ''; setIgFoto(''); });
     $('#ig-rows').addEventListener('click', (e) => {
       const ed = e.target.closest('button[data-ed]'), rm = e.target.closest('button[data-i]');
-      if (ed) { const c = store.igrejas[+ed.dataset.ed]; igEdit = +ed.dataset.ed; igFoto = null; igFotoRemoved = false; $('#ig-user').value = '@' + c.usuario; $('#ig-nome').value = c.nome || ''; $('#ig-end').value = c.endereco || ''; setIgFoto(c.foto ? '../' + c.foto : ''); $('#ig-add').textContent = 'Atualizar'; $('#ig-cancel').hidden = false; $('#ig-user').scrollIntoView({ block: 'center' }); }
+      if (ed) { const c = store.igrejas[+ed.dataset.ed]; igEdit = +ed.dataset.ed; igFoto = null; igFotoRemoved = false; $('#ig-user').value = '@' + c.usuario; $('#ig-nome').value = c.nome || ''; $('#ig-end').value = c.endereco || ''; setIgFoto(c.foto ? (previews.get(c.foto) || '../' + c.foto) : ''); $('#ig-add').textContent = 'Atualizar'; $('#ig-cancel').hidden = false; $('#ig-user').scrollIntoView({ block: 'center' }); }
       if (rm) { store.igrejas.splice(+rm.dataset.i, 1); renderIgrejas(); setMsg($('#ig-msg'), 'Removida. Clique em “Salvar e publicar” para valer no site.'); }
     });
     $('#ig-form').addEventListener('submit', saveIgrejas);
