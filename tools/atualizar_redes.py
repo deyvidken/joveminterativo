@@ -76,8 +76,19 @@ def post_from(m):
     return {'permalink': m['permalink'], 'imagem': baixar_imagem(url, m['permalink']),
             'legenda': (m.get('caption') or '').strip()[:600], 'data': (m.get('timestamp') or '')[:19]}
 
+class GraphError(Exception):
+    pass
+
 def graph(path, params):
-    return json.loads(http_get(GRAPH + path + '?' + urllib.parse.urlencode(params), {'User-Agent': 'ji-site'}))
+    try:
+        return json.loads(http_get(GRAPH + path + '?' + urllib.parse.urlencode(params), {'User-Agent': 'ji-site'}))
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read().decode('utf-8', 'ignore')).get('error', {})
+            msg = '%s (código %s, subcódigo %s)' % (err.get('message', ''), err.get('code'), err.get('error_subcode'))
+        except Exception:
+            msg = 'sem detalhes'
+        raise GraphError('HTTP %s: %s' % (e.code, msg))
 
 def instagram(cfg, igrejas):
     uid, token = os.environ.get('IG_USER_ID', '').strip(), os.environ.get('IG_TOKEN', '').strip()
@@ -93,9 +104,9 @@ def instagram(cfg, igrejas):
         if p:
             p['usuario'] = cfg.get('instagram_usuario', '')
             novo['proprio'] = p
-        print('Instagram próprio OK')
+        print('Instagram próprio OK' if p else 'Instagram próprio: nenhuma mídia retornada')
     except Exception as e:
-        print('Instagram próprio: falhou, mantendo anterior ->', e)
+        print('Instagram próprio: FALHOU, mantendo anterior ->', e)
     antigos = {c['usuario'].lower(): c for c in old.get('igrejas', [])}
     for ch in igrejas.get('itens', []):
         u = ch.get('usuario', '')
@@ -110,11 +121,11 @@ def instagram(cfg, igrejas):
             if not entrada['posts']:
                 entrada['status'] = 'sem_posts'
             print('Igreja @%s: %d post(s)' % (u, len(entrada['posts'])))
-        except urllib.error.HTTPError as e:
+        except GraphError as e:
             entrada['status'] = 'nao_acessivel'
             if u.lower() in antigos and antigos[u.lower()].get('posts'):
                 entrada['posts'] = antigos[u.lower()]['posts']  # mantém o último post bom
-            print('Igreja @%s: HTTP %s (perfil pessoal ou inexistente?)' % (u, e.code))
+            print('Igreja @%s: a Meta recusou ->' % u, e)
         except Exception as e:
             entrada['status'] = 'erro'
             if u.lower() in antigos:
