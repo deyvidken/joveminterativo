@@ -48,6 +48,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="news" aria-selected="true">Notícias</button>
       <button role="tab" data-tab="events" aria-selected="false">Eventos</button>
+      <button role="tab" data-tab="igrejas" aria-selected="false">Igrejas</button>
       <button role="tab" data-tab="media" aria-selected="false">Vídeos e Instagram</button>
       <button role="tab" data-tab="help" aria-selected="false">Ajuda</button>
     </div>
@@ -125,6 +126,23 @@
           <button class="btn btn--danger" type="button" id="e-del" hidden>Excluir evento</button>
         </div>
         <p class="msg" id="e-msg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- IGREJAS -->
+    <div class="pane" id="pane-igrejas" hidden>
+      <form id="ig-form" class="editor">
+        <h2>Igrejas de Lagarto na página inicial</h2>
+        <p>Digite o @ do Instagram da igreja. O site mostra o último post de cada perfil num carrossel que passa sozinho. A coleta roda automaticamente a cada 6 horas e logo depois que você salvar esta lista.</p>
+        <div class="ig-add">
+          <input id="ig-user" placeholder="@igrejaexemplo" aria-label="@ do Instagram" spellcheck="false" autocapitalize="off">
+          <input id="ig-nome" placeholder="Nome da igreja (opcional)" aria-label="Nome da igreja">
+          <button type="button" class="btn" id="ig-add">Adicionar</button>
+        </div>
+        <div id="ig-rows" class="rows"></div>
+        <p class="hint">Perfis <strong>comerciais ou de criador</strong> mostram o último post. Perfis pessoais aparecem no carrossel como cartão com o link do perfil.</p>
+        <div class="actions"><button class="btn" type="submit" id="ig-save">Salvar e publicar</button></div>
+        <p class="msg" id="ig-msg" role="status"></p>
       </form>
     </div>
 

@@ -1,0 +1,68 @@
+{
+ "mandato": "8 de julho de 2024 a 8 de julho de 2029",
+ "grupos": [
+  {
+   "titulo": "Diretoria",
+   "pessoas": [
+    {
+     "cargo": "Presidente",
+     "nome": "Evenilson Batista dos Santos"
+    },
+    {
+     "cargo": "Vice-presidente",
+     "nome": "Edilson Martins dos Santos"
+    },
+    {
+     "cargo": "Diretor administrativo",
+     "nome": "Natan Teixeira de Jesus"
+    },
+    {
+     "cargo": "Diretora financeira",
+     "nome": "Jeane Cristina dos Santos"
+    },
+    {
+     "cargo": "2º tesoureiro",
+     "nome": "Michael Bruno Maciel Santos"
+    },
+    {
+     "cargo": "Secretário geral",
+     "nome": "Roberto Rodrigues dos Santos"
+    }
+   ]
+  },
+  {
+   "titulo": "Conselho Fiscal",
+   "pessoas": [
+    {
+     "cargo": "Membro",
+     "nome": "Fagner de Jesus Oliveira"
+    },
+    {
+     "cargo": "Membro",
+     "nome": "Carlos Vital Oliveira Souza"
+    },
+    {
+     "cargo": "Membro",
+     "nome": "Anderson Correia Santos"
+    }
+   ]
+  },
+  {
+   "titulo": "Assessoria",
+   "pessoas": [
+    {
+     "cargo": "Assessor jurídico e presidente de honra",
+     "nome": "Deyvid Kenned Teixeira de Jesus"
+    },
+    {
+     "cargo": "Assessora de comunicação",
+     "nome": "Ivna Ariane Bispo dos Santos"
+    },
+    {
+     "cargo": "Coordenador da Blitz a Favor da Vida",
+     "nome": "Samuel Silva"
+    }
+   ]
+  }
+ ]
+}

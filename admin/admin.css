@@ -49,3 +49,11 @@ details { margin-bottom: 1rem; } summary { cursor: pointer; font-weight: 600; ma
 .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ink); color: #fff; padding: .9rem 1.4rem; font-weight: 600; z-index: 99; max-width: 90vw; }
 .toast.ok { background: var(--green-ink); } .toast.err { background: #b3261e; }
 @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+.ig-add { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: .6rem; margin: 1rem 0; }
+.ig-row { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.1rem; border-bottom: 1px solid var(--line); }
+.ig-row .t { flex: 1; font-weight: 600; } .ig-row .t small { display: block; font-weight: 400; color: var(--ink-3); }
+.ig-row button { font: 700 1rem var(--f-text); background: none; border: 1px solid var(--line); padding: .4rem .7rem; cursor: pointer; }
+.ig-row button:hover { background: #b3261e; color: #fff; border-color: #b3261e; }
+.hint { color: var(--ink-3); font-size: .95rem; }
+@media (max-width: 640px) { .ig-add { grid-template-columns: 1fr; } }

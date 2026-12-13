@@ -27,3 +27,18 @@ Acesse `/admin/` (ex.: `https://USUARIO.github.io/REPOSITORIO/admin/`). Entre co
 
 ## Créditos
 Fontes Barlow / Barlow Condensed (licença OFL), hospedadas em `assets/fonts`.
+
+## Instagram e YouTube automáticos (primeira seção da página inicial)
+A seção do topo mostra o último post do Instagram (com legenda), o último vídeo do YouTube e um carrossel com o último post das igrejas cadastradas. Como o site é estático, quem busca esses dados é o GitHub Actions (`.github/workflows/atualizar-redes.yml`), a cada 6 horas e sempre que você salva a lista de igrejas no painel. O resultado vai para `data/youtube.json` e `data/instagram.json`.
+
+**YouTube** funciona sem configurar nada (usa o feed público do canal).
+
+**Instagram** exige uma configuração única na Meta, porque o Instagram não libera posts sem a API oficial:
+1. O Instagram `@joveminterativo` precisa ser conta **Profissional** (comercial ou criador) e estar ligado a uma Página do Facebook.
+2. Em developers.facebook.com, crie um app (tipo Empresa), adicione o produto *Instagram Graph API* e gere um **token de longa duração** com as permissões `instagram_basic`, `pages_show_list` e `pages_read_engagement`. Anote também o **ID da conta do Instagram**.
+3. No GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Crie `IG_USER_ID` (o ID) e `IG_TOKEN` (o token).
+4. Em **Actions → Atualizar Instagram e YouTube → Run workflow**, rode uma vez para testar.
+
+Limites que a Meta impõe: o último post das igrejas só pode ser lido de perfis **comerciais ou de criador**; perfis pessoais aparecem no carrossel como cartão com link para o perfil. Enquanto o token não existir, o Instagram do topo mostra o primeiro link colado na aba *Vídeos e Instagram* do painel (ou um botão para o perfil).
+
+As igrejas são cadastradas na aba **Igrejas** do painel (`data/igrejas.json`). A diretoria exibida na página inicial fica em `data/diretoria.json` (sem CPF, em respeito à LGPD).

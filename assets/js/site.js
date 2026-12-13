@@ -129,17 +129,89 @@
       <a class="s-card s-wa" href="${esc(waLink(cfg, 'Olá! Vim pelo site do Jovem Interativo.'))}" target="_blank" rel="noopener">${ICON.wa}<h3>WhatsApp</h3><p>${esc(cfg.telefone)} — fale com a equipe.</p></a>`;
   }
 
+  /* ---------- seção de redes (Instagram, YouTube, igrejas) ---------- */
+  const okIg = (u) => /^https:\/\/(www\.)?instagram\.com\//.test(String(u || ''));
+  const okImg = (u) => /^assets\//.test(String(u || ''));
+  const dayOf = (iso) => String(iso || '').slice(0, 10);
+  const user = (u) => (/^[\w.]{1,30}$/.test(String(u || '')) ? u : '');
+
+  function igCard(cfg, mj, igj) {
+    const p = igj.proprio;
+    if (p && okImg(p.imagem) && okIg(p.permalink)) {
+      return `<article class="rd-card"><a class="rd-img" href="${esc(p.permalink)}" target="_blank" rel="noopener"><img src="${esc(p.imagem)}" alt="Último post do Instagram ${esc(cfg.instagram_usuario)}" loading="lazy"></a>
+        <div class="rd-body"><p class="rd-cap">${esc(p.legenda || '')}</p>${p.data ? `<p class="rd-date">${fmtDate(dayOf(p.data))}</p>` : ''}<a class="btn btn--sm" href="${esc(p.permalink)}" target="_blank" rel="noopener">Ver no Instagram</a></div></article>`;
+    }
+    const code = (mj.instagram || []).map(igCode).find(Boolean);
+    if (code) return `<div class="rd-card"><iframe class="rd-embed" src="https://www.instagram.com/${code.kind}/${esc(code.code)}/embed" loading="lazy" title="Publicação do Instagram" scrolling="no"></iframe></div>`;
+    return `<div class="rd-card"><div class="rd-body"><h3>Siga ${esc(cfg.instagram_usuario)}</h3><p>Fotos, bastidores e convites dos nossos eventos.</p><a class="btn btn--sm" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">Abrir o Instagram</a></div></div>`;
+  }
+  function ytCard(cfg, mj, ytj) {
+    const v = (ytj.videos || [])[0] || (mj.videos || []).map((x) => ({ id: ytId(x.url), titulo: x.titulo }))[0];
+    if (v && /^[\w-]{11}$/.test(v.id || '')) {
+      return `<article class="rd-card"><div class="vid" data-yt="${v.id}"><button type="button" aria-label="Assistir: ${esc(v.titulo || 'último vídeo')}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"></button></div>
+        <div class="rd-body"><h3>${esc(v.titulo || 'Último vídeo')}</h3>${v.publicado ? `<p class="rd-date">${fmtDate(dayOf(v.publicado))}</p>` : ''}<a class="btn btn--sm" href="${esc(cfg.youtube)}" target="_blank" rel="noopener">Ver o canal</a></div></article>`;
+    }
+    if (mj.youtube_channel_id && /^UC[\w-]{20,}$/.test(mj.youtube_channel_id)) {
+      return `<div class="rd-card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU${mj.youtube_channel_id.slice(2)}" title="Vídeos recentes da TV Jovem Interativo" allowfullscreen loading="lazy"></iframe></div><div class="rd-body"><a class="btn btn--sm" href="${esc(cfg.youtube)}" target="_blank" rel="noopener">Ver o canal</a></div></div>`;
+    }
+    return `<div class="rd-card"><div class="rd-body"><h3>TV Jovem Interativo</h3><p>Vídeos, coberturas e ministrações no YouTube.</p><a class="btn btn--sm" href="${esc(cfg.youtube)}" target="_blank" rel="noopener">Abrir o canal</a></div></div>`;
+  }
+  function churchSlides(chj, igj) {
+    const by = {}; (igj.igrejas || []).forEach((c) => { by[String(c.usuario).toLowerCase()] = c; });
+    const list = (chj.itens || []).filter((c) => user(c.usuario)).map((c) => {
+      const d = by[c.usuario.toLowerCase()] || {};
+      return { usuario: c.usuario, nome: c.nome || d.nome || '@' + c.usuario, posts: (d.posts || []).filter((p) => okImg(p.imagem) && okIg(p.permalink)) };
+    });
+    const out = [];
+    for (let r = 0; r < 2; r++) list.forEach((c) => { if (c.posts[r]) out.push(Object.assign({ nome: c.nome, usuario: c.usuario }, c.posts[r])); else if (r === 0) out.push({ nome: c.nome, usuario: c.usuario, perfil: true }); });
+    return out;
+  }
+  function churchCarousel(root, slides) {
+    let i = 0, timer = null;
+    const cols = ['var(--pink)', 'var(--green)', 'var(--blue)'];
+    const slide = (s, k) => {
+      const link = s.perfil ? 'https://instagram.com/' + s.usuario : s.permalink;
+      const media = s.perfil
+        ? `<a class="rd-img slide-profile" style="--c:${cols[k % 3]}" href="${esc(link)}" target="_blank" rel="noopener"><span>@${esc(s.usuario)}</span></a>`
+        : `<a class="rd-img" href="${esc(link)}" target="_blank" rel="noopener"><img src="${esc(s.imagem)}" alt="Post de ${esc(s.nome)}" loading="lazy"></a>`;
+      return `<div class="slide">${media}<div class="who">${esc(s.nome)}</div><div class="rd-body">${s.legenda ? `<p class="rd-cap">${esc(s.legenda)}</p>` : `<p class="rd-cap">Acompanhe esta igreja no Instagram.</p>`}<a class="btn btn--sm" href="${esc(link)}" target="_blank" rel="noopener">${s.perfil ? 'Ver o perfil @' + esc(s.usuario) : 'Ver no Instagram'}</a></div></div>`;
+    };
+    root.innerHTML = `<div class="rd-card carousel" role="group" aria-roledescription="carrossel" aria-label="Posts das igrejas de Lagarto"><div class="car-stage"></div>
+      <div class="car-ctl"><button type="button" data-d="-1" aria-label="Anterior">‹</button><span class="car-n" aria-live="off"></span><button type="button" data-d="1" aria-label="Próxima">›</button></div></div>`;
+    const stage = $('.car-stage', root), n = $('.car-n', root);
+    const draw = () => { stage.innerHTML = slide(slides[i], i); n.textContent = (i + 1) + ' / ' + slides.length; };
+    const go = (d) => { i = (i + d + slides.length) % slides.length; draw(); };
+    const start = () => { stop(); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) go(1); }, 7000); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    root.querySelectorAll('.car-ctl button').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.d); start(); }));
+    const box = $('.carousel', root);
+    ['mouseenter', 'focusin'].forEach((e) => box.addEventListener(e, stop)); ['mouseleave', 'focusout'].forEach((e) => box.addEventListener(e, start));
+    draw(); start();
+  }
+  function renderRedes(cfg, mj, igj, ytj, chj) {
+    const a = $('#rd-ig'), y = $('#rd-yt'), c = $('#rd-ch');
+    if (a) a.innerHTML = igCard(cfg, mj, igj);
+    if (y) { y.innerHTML = ytCard(cfg, mj, ytj); armVideos(y); }
+    if (c) {
+      const slides = churchSlides(chj, igj);
+      if (slides.length) churchCarousel(c, slides);
+      else c.innerHTML = `<div class="rd-card"><div class="rd-body"><h3>Igrejas de Lagarto</h3><p>Em breve, aqui vão aparecer as publicações das igrejas parceiras da nossa cidade.</p></div></div>`;
+      c.insertAdjacentHTML('beforeend', `<p class="rede-note">Quer que a sua igreja apareça aqui? <a href="contato.html">Fale conosco</a>.</p>`);
+    }
+  }
+
   /* ---------- páginas ---------- */
   const pages = {
     async home(cfg) {
-      const [nj, ej, mj] = await Promise.all([getJSON('data/noticias.json', { itens: [] }), getJSON('data/eventos.json', { itens: [] }), getJSON('data/midia.json', {})]);
+      const [nj, ej, mj, igj, ytj, chj, dj] = await Promise.all([
+        getJSON('data/noticias.json', { itens: [] }), getJSON('data/eventos.json', { itens: [] }), getJSON('data/midia.json', {}),
+        getJSON('data/instagram.json', {}), getJSON('data/youtube.json', {}), getJSON('data/igrejas.json', { itens: [] }), getJSON('data/diretoria.json', {})]);
+      // redes sociais (primeira seção)
+      renderRedes(cfg, mj, igj, ytj, chj);
       // notícias
       const all = nj.itens.filter((n) => n.publicado !== false).sort((a, b) => b.data.localeCompare(a.data));
       const box = $('#home-news');
       if (box && all.length) {
-        const fresh = (Date.now() - new Date(all[0].data).getTime()) < 400 * 864e5;
-        $('#home-news-title').textContent = fresh ? 'Últimas notícias' : 'Do acervo do portal';
-        $('#home-news-sub').textContent = fresh ? 'O que está acontecendo no Jovem Interativo.' : 'O portal registra a vida dos jovens cristãos de Sergipe desde 2006. Leia o que já publicamos.';
         const first = all.find((n) => n.destaque) || all[0];
         const rest = all.filter((n) => n !== first).slice(0, 3);
         box.innerHTML = card(first, true) + `<div class="news-side">${rest.map((n) => card(Object.assign({}, n, { imagem: '' }))).join('')}</div>`;
@@ -153,11 +225,14 @@
           ? `<div class="ev-list">${ev.next.slice(0, 3).map(eventRow).join('')}</div>`
           : `<div class="empty-state"><p><strong>Nenhum evento agendado no momento.</strong> As datas novas saem primeiro no nosso Instagram. Enquanto isso, veja o que já realizamos.</p><a class="btn btn--sm" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">Seguir no Instagram</a> <a class="btn btn--sm btn--ghost" href="eventos.html">Eventos realizados</a></div>`;
       }
-      // mídia
-      const sc = $('#home-social'); if (sc) sc.innerHTML = socialCards(cfg);
-      const vids = (mj.videos || []).slice(0, 3);
-      const vb = $('#home-videos');
-      if (vb && vids.length) { vb.innerHTML = videoTiles(vids); armVideos(vb); }
+      // diretoria
+      const ob = $('#home-org');
+      if (ob && dj.grupos) {
+        ob.innerHTML = dj.grupos.map((g) => `<div class="org-g"><h3>${esc(g.titulo)}</h3><dl>${g.pessoas.map((p) => `<div><dt>${esc(p.cargo)}</dt><dd>${esc(p.nome)}</dd></div>`).join('')}</dl></div>`).join('') + (dj.mandato ? `<p class="org-note">Mandato: ${esc(dj.mandato)}.</p>` : '');
+      }
+      // barras do herói animam quando aparecem na tela
+      const bars = $('.bars');
+      if (bars) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { bars.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 }); io.observe(bars); } else bars.classList.add('in'); }
     },
 
     async noticias() {
@@ -252,6 +327,7 @@
     const cfg = await getJSON('data/config.json', {});
     buildChrome(cfg);
     document.querySelectorAll('[data-cfg]').forEach((el) => { const v = cfg[el.dataset.cfg]; if (v) { el.textContent = v; if (el.tagName === 'A') el.href = (el.dataset.scheme || '') + v; } });
+    document.querySelectorAll('[data-wa]').forEach((el) => { el.href = waLink(cfg); if (cfg.telefone) el.textContent = cfg.telefone; });
     document.querySelectorAll('[data-link]').forEach((el) => { if (cfg[el.dataset.link]) el.href = cfg[el.dataset.link]; });
     const run = pages[document.body.dataset.page];
     if (run) { try { await run(cfg); } catch (e) { console.error(e); } }
