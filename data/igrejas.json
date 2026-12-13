@@ -2,7 +2,9 @@
  "itens": [
   {
    "usuario": "igrejabetellagarto",
-   "nome": "Igreja Batista Betel"
+   "nome": "Igreja Batista Betel",
+   "endereco": "Rua Betel, 35 - Centro - Lagarto/SE",
+   "foto": "assets/uploads/2026/12/igreja-batista-betel-x4tee.jpg"
   },
   {
    "usuario": "ieadlagarto",
