@@ -1,5 +1,120 @@
 {
- "atualizado": null,
- "proprio": null,
- "igrejas": []
+ "atualizado": "2026-12-13T15:02:17Z",
+ "proprio": {
+  "permalink": "https://www.instagram.com/p/Dg0F7ajzrd-/",
+  "imagem": "assets/ig/9d68de521c3a70.jpg",
+  "legenda": "",
+  "data": "2026-12-11T15:51:40",
+  "usuario": "@joveminterativo"
+ },
+ "igrejas": [
+  {
+   "usuario": "igrejabetellagarto",
+   "nome": "Igreja Batista Betel",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "ieadlagarto",
+   "nome": "Assembleia de Deus",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "luzchurchoficial",
+   "nome": "Luz para as Nações",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "adperus.lagarto",
+   "nome": "Assembleia de Deus Perus",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "verbodavidalagarto",
+   "nome": "Verbo da Vida",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "piblagarto",
+   "nome": "Primeira Batista",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "quadrangularlagarto",
+   "nome": "Quadrangular",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "primitivaofc",
+   "nome": "Primitiva",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "comsemear",
+   "nome": "Comunidade Semear",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "siblagarto",
+   "nome": "Segunda Batista",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "msfb_lagarto",
+   "nome": "Santuário da Fé",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "ipblagarto",
+   "nome": "Presbiteriana",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "batistarenovada.lag",
+   "nome": "Batista Renovada",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "igreja_c.o.p.a",
+   "nome": "Casa de Oração Pedra Angular",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "ibbmatinha",
+   "nome": "Batista Betel Matinha",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "iebelagarto",
+   "nome": "@Batista Emanuel",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "iigdlagarto",
+   "nome": "Internacional da Graça",
+   "status": "nao_acessivel",
+   "posts": []
+  },
+  {
+   "usuario": "iorlagarto",
+   "nome": "Obra da Restauração",
+   "status": "nao_acessivel",
+   "posts": []
+  }
+ ]
 }
