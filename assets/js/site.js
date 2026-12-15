@@ -20,6 +20,18 @@
     } catch (e) { return fallback; }
   }
 
+  /* ---------- acervo (importado do site de 2011) ---------- */
+  let _arq;
+  function arquivo() {
+    // índice leve: [id, data, categoria, título, pacote]; os textos ficam em pacotes carregados só quando abrem a matéria
+    if (!_arq) _arq = getJSON('data/arquivo/indice.json', null).then((j) => {
+      if (!j || !j.itens) return { pacotes: [], itens: [] };
+      return { pacotes: j.pacotes, itens: j.itens.map((r) => ({ id: r[0], data: r[1], categoria: j.categorias[r[2]], titulo: r[3], resumo: '', pacote: r[4], arquivo: true, acervo: true })) };
+    });
+    return _arq;
+  }
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
   /* ---------- sanitização do HTML das matérias ---------- */
   const OK_TAGS = new Set(['P', 'BR', 'STRONG', 'EM', 'U', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'IMG', 'FIGURE', 'FIGCAPTION', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TD', 'TH', 'IFRAME']);
   function sanitize(html) {
@@ -197,19 +209,52 @@
     }
   }
 
+  /* ---------- versículo do dia ---------- */
+  function versiculo(root, lista) {
+    if (!root) return;
+    if (!lista.length) { root.closest('.verse-col') && (root.closest('.verse-col').hidden = true); return; }
+    const hoje = new Date();
+    const dia = Math.floor(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) / 864e5);
+    // ordem embaralhada mas igual para todo mundo (semente fixa): cada dia um versículo, sem repetir até acabar a lista
+    const ordem = lista.map((_, i) => i); let x = 2011;
+    for (let i = ordem.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) & 0x7fffffff; const j = x % (i + 1); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
+    let pos = dia % lista.length, extra = false;
+    const quando = hoje.getDate() + ' de ' + MESES_LONGOS[hoje.getMonth()];
+    function draw() {
+      const v = lista[ordem[pos]];
+      root.innerHTML = `<p class="vs-tag">${extra ? 'Outro versículo' : 'Versículo do dia · ' + quando}</p>
+        <blockquote class="vs-text">“${esc(v.texto)}”</blockquote><p class="vs-ref">${esc(v.ref)}</p>
+        <div class="vs-btns"><button type="button" class="btn btn--sm" data-a="ctx" aria-expanded="false">Ler no contexto</button>
+        <a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('“' + v.texto + '” — ' + v.ref + '\nhttps://' + location.host)}">Enviar no WhatsApp</a>
+        <button type="button" class="btn btn--sm btn--ghost" data-a="cp">Copiar</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-a="next">Sortear outro</button></div>
+        <div class="vs-ctx" hidden>${(v.ctx || []).map((c) => `<p><sup>${c[0]}</sup> ${esc(c[1])}</p>`).join('')}<p class="vs-ver">Bíblia Almeida Corrigida Fiel</p></div>`;
+    }
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a;
+      if (a === 'ctx') { const c = $('.vs-ctx', root); c.hidden = !c.hidden; b.setAttribute('aria-expanded', !c.hidden); b.textContent = c.hidden ? 'Ler no contexto' : 'Ocultar contexto'; }
+      if (a === 'next') { pos = (pos + 1 + Math.floor(Math.random() * (lista.length - 1))) % lista.length; extra = true; draw(); }
+      if (a === 'cp') { const v = lista[ordem[pos]]; const t = '“' + v.texto + '” — ' + v.ref; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copiado!'; }, () => { b.textContent = 'Selecione e copie'; }); setTimeout(() => { b.textContent = 'Copiar'; }, 1800); }
+    });
+    draw();
+  }
+
   /* ---------- páginas ---------- */
   const pages = {
     async home(cfg) {
-      const [nj, ej, mj, igj, ytj, chj, dj] = await Promise.all([
+      const [nj, ej, mj, igj, ytj, chj, dj, rj, vj] = await Promise.all([
         getJSON('data/noticias.json', { itens: [] }), getJSON('data/eventos.json', { itens: [] }), getJSON('data/midia.json', {}),
-        getJSON('data/instagram.json', {}), getJSON('data/youtube.json', {}), getJSON('data/igrejas.json', { itens: [] }), getJSON('data/diretoria.json', {})]);
+        getJSON('data/instagram.json', {}), getJSON('data/youtube.json', {}), getJSON('data/igrejas.json', { itens: [] }), getJSON('data/diretoria.json', {}),
+        getJSON('data/arquivo/recentes.json', { itens: [] }), getJSON('data/versiculos.json', { itens: [] })]);
       // redes sociais (primeira seção)
       renderRedes(cfg, mj, igj, ytj, chj);
       // notícias
-      const all = nj.itens.filter((n) => n.publicado !== false).sort((a, b) => b.data.localeCompare(a.data));
+      const all = nj.itens.concat(rj.itens || []).filter((n) => n.publicado !== false).sort((a, b) => b.data.localeCompare(a.data));
       const box = $('#home-news');
       if (box && all.length) {
-        const first = all.find((n) => n.destaque) || all[0];
+        // o destaque marcado no painel só vale se for recente (dentro de 1 ano da matéria mais nova)
+        const lim = String(+all[0].data.slice(0, 4) - 1) + all[0].data.slice(4);
+        const first = all.find((n) => n.destaque && n.data >= lim) || all[0];
         const rest = all.filter((n) => n !== first).slice(0, 3);
         box.innerHTML = card(first, true) + `<div class="news-side">${rest.map((n) => card(Object.assign({}, n, { imagem: '' }))).join('')}</div>`;
         box.querySelectorAll('.news-side .thumb').forEach((t) => t.remove());
@@ -222,6 +267,8 @@
           ? `<div class="ev-list">${ev.next.slice(0, 3).map(eventRow).join('')}</div>`
           : `<div class="empty-state"><p><strong>Nenhum evento agendado no momento.</strong> As datas novas saem primeiro no nosso Instagram. Enquanto isso, veja o que já realizamos.</p><a class="btn btn--sm" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">Seguir no Instagram</a> <a class="btn btn--sm btn--ghost" href="eventos.html">Eventos realizados</a></div>`;
       }
+      // versículo do dia
+      versiculo($('#home-verse'), vj.itens || []);
       // diretoria
       const ob = $('#home-org');
       if (ob && dj.grupos) {
@@ -233,8 +280,8 @@
     },
 
     async noticias() {
-      const nj = await getJSON('data/noticias.json', { itens: [] });
-      const all = nj.itens.filter((n) => n.publicado !== false).sort((a, b) => b.data.localeCompare(a.data));
+      const [nj, aq] = await Promise.all([getJSON('data/noticias.json', { itens: [] }), arquivo()]);
+      const all = nj.itens.concat(aq.itens).filter((n) => n.publicado !== false).sort((a, b) => b.data.localeCompare(a.data));
       const cats = [...new Set(all.map((n) => n.categoria))].sort((a, b) => a.localeCompare(b, 'pt'));
       const years = [...new Set(all.map((n) => n.data.slice(0, 4)))].sort().reverse();
       const f = $('#filters'), list = $('#news-list'), more = $('#more');
@@ -242,9 +289,8 @@
       f.innerHTML = `<button type="button" data-c="" aria-pressed="true">Todas</button>${cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}
         <select aria-label="Ano" id="year"><option value="">Todos os anos</option>${years.map((y) => `<option>${y}</option>`).join('')}</select>
         <input type="search" id="q" placeholder="Buscar matéria" aria-label="Buscar matéria">`;
-      const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       function draw() {
-        const res = all.filter((n) => (!cat || n.categoria === cat) && (!year || n.data.startsWith(year)) && (!q || norm(n.titulo + ' ' + n.resumo).includes(norm(q))));
+        const res = all.filter((n) => (!cat || n.categoria === cat) && (!year || n.data.startsWith(year)) && (!q || norm(n.titulo + ' ' + (n.resumo || '')).includes(norm(q))));
         $('#count').textContent = res.length + (res.length === 1 ? ' matéria' : ' matérias');
         list.innerHTML = res.slice(0, shown).map((n) => card(n)).join('') || '<p class="empty-state">Nenhuma matéria encontrada com esses filtros.</p>';
         more.hidden = res.length <= shown;
@@ -260,12 +306,17 @@
       const id = new URLSearchParams(location.search).get('id');
       const root = $('#article');
       const nj = await getJSON('data/noticias.json', { itens: [] });
-      const n = nj.itens.find((x) => x.id === id && x.publicado !== false);
+      let n = nj.itens.find((x) => x.id === id && x.publicado !== false), pacote = null;
+      if (id && !n) { const aq = await arquivo(); n = aq.itens.find((x) => x.id === id); if (n) pacote = aq.pacotes[n.pacote]; }
       if (!id || !n) { root.innerHTML = '<div class="container"><h1>Matéria não encontrada</h1><p>O endereço pode estar incorreto ou a matéria foi removida.</p><a class="btn" href="noticias.html">Ver todas as notícias</a></div>'; document.title = 'Matéria não encontrada — Jovem Interativo'; return; }
       let body = '';
-      try { const r = await fetch('data/noticias/' + encodeURIComponent(n.id) + '.html', { cache: 'no-cache' }); body = r.ok ? await r.text() : ''; } catch (e) { /* mantém vazio */ }
+      try {
+        if (pacote) { const pj = await getJSON('data/arquivo/' + pacote + '.json', {}); body = pj[n.id] || ''; }
+        else { const r = await fetch('data/noticias/' + encodeURIComponent(n.id) + '.html', { cache: 'no-cache' }); body = r.ok ? await r.text() : ''; }
+      } catch (e) { /* mantém vazio */ }
       document.title = n.titulo + ' — Jovem Interativo';
       const setMeta = (sel, val) => { const m = $(sel); if (m) m.setAttribute('content', val); };
+      if (!n.resumo && body) n.resumo = (new DOMParser().parseFromString('<body>' + body, 'text/html').body.textContent || '').trim().slice(0, 160);
       setMeta('meta[name="description"]', n.resumo || n.titulo); setMeta('meta[property="og:title"]', n.titulo); setMeta('meta[property="og:description"]', n.resumo || '');
       const url = location.href;
       root.innerHTML = `<div class="container"><article ${catAttr(n.categoria)}>
@@ -278,13 +329,13 @@
     },
 
     async eventos(cfg) {
-      const ej = await getJSON('data/eventos.json', { itens: [] });
-      const ev = splitEvents(ej.itens);
+      const [ej, ea] = await Promise.all([getJSON('data/eventos.json', { itens: [] }), getJSON('data/eventos-arquivo.json', { itens: [] })]);
+      const ev = splitEvents(ej.itens.concat(ea.itens));
       $('#ev-next').innerHTML = ev.next.length ? `<div class="ev-list">${ev.next.map(eventRow).join('')}</div>`
         : `<div class="empty-state"><p><strong>Nenhum evento agendado no momento.</strong> As novidades saem primeiro no Instagram do grupo.</p><a class="btn btn--sm" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">Seguir ${esc(cfg.instagram_usuario)}</a></div>`;
       const byYear = {};
       ev.past.forEach((e) => { (byYear[e.data.slice(0, 4)] = byYear[e.data.slice(0, 4)] || []).push(e); });
-      $('#ev-past').innerHTML = Object.keys(byYear).sort().reverse().map((y) => `<h3 class="year-h">${y}</h3><div class="ev-list">${byYear[y].map(eventRow).join('')}</div>`).join('') || '<p>Ainda não há eventos registrados.</p>';
+      $('#ev-past').innerHTML = Object.keys(byYear).sort().reverse().map((y, i) => `<details class="year-d"${i < 2 ? ' open' : ''}><summary><h3 class="year-h">${y} <small>${byYear[y].length} ${byYear[y].length === 1 ? 'evento' : 'eventos'}</small></h3></summary><div class="ev-list">${byYear[y].map(eventRow).join('')}</div></details>`).join('') || '<p>Ainda não há eventos registrados.</p>';
     },
 
     async midia(cfg) {
