@@ -33,3 +33,16 @@ Fontes Barlow / Barlow Condensed (licença OFL), hospedadas em `assets/fonts`.
 - **Instagram do grupo:** último post com legenda, automático. Exige a configuração única na Meta: segredos `IG_TOKEN` (e `IG_USER_ID`, se o token for do tipo `EAA…`) em Settings → Secrets and variables → Actions. O robô `.github/workflows/atualizar-redes.yml` roda a cada 6 horas e pode ser disparado em Actions → Run workflow.
 - **Igrejas de Lagarto:** guia em carrossel. Cada cartão tem nome, mapa do Google, botão do Instagram e "Como chegar". Cadastre na aba **Igrejas** do painel: @ e nome (obrigatórios), endereço e foto/logo (opcionais, uma vez só). Não usa a API da Meta.
 - A diretoria exibida na página inicial fica em `data/diretoria.json` (sem CPF, em respeito à LGPD).
+
+
+## Acervo de 2011 (importado do banco WordPress)
+
+- `tools/importar_dump_sql.py dump.sql` lê o dump (sem instalar MySQL) e gera, **sem alterar** `noticias.json`, `eventos.json`, `igrejas.json` etc.:
+  `data/arquivo/` (índice leve + pacotes de ~140 KB abertos só quando alguém lê a matéria), `data/eventos-arquivo.json` e `data/versiculos.json`.
+- Política partidária é descartada na importação; matérias com menos de 220 caracteres de texto também.
+- A home mistura as 40 matérias mais novas do acervo com as do painel; a página Notícias busca em tudo.
+- **Palavra para hoje** (ao lado dos próximos eventos): 189 versículos (Almeida Corrigida Fiel, do próprio banco), um por dia, igual para todos os visitantes.
+
+## Painel /admin/ — usuário e senha
+
+Há uma porta de entrada (`admin/gate.js` + `admin/acesso.json`, só o *hash* da senha, nunca a senha). Ela é uma **trava de cortesia**: num site estático o código é público. A proteção real é o token do GitHub, necessário para publicar. Para trocar a senha: `python3 tools/definir_senha_admin.py usuario` e enviar `admin/acesso.json`.
